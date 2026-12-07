@@ -283,7 +283,7 @@
       "id": "jam-mixed",
       "name": "Jam (mixed)",
       "unit": "g",
-      "category": "Sweets and snacks",
+      "category": "Tins and jars",
       "whereToBuy": "Supermarket"
     },
     {
@@ -370,8 +370,7 @@
     {
       "id": "dried-tomato-oil-byproduct",
       "name": "Dried tomato oil (byproduct)",
-      "unit": "ml",
-      "category": "Oils and sauces"
+      "unit": "ml"
     },
     {
       "id": "dried-tomatos-in-oil",
@@ -401,8 +400,7 @@
     {
       "id": "water",
       "name": "Water",
-      "unit": "ml",
-      "category": "Drinks"
+      "unit": "ml"
     },
     {
       "id": "amaretto",
@@ -584,8 +582,7 @@
     {
       "id": "roast-sauce",
       "name": "Roast sauce",
-      "unit": "g",
-      "category": "Oils and sauces"
+      "unit": "g"
     },
     {
       "id": "brew-bites-chunks",
@@ -620,6 +617,11 @@
       "name": "Sugar",
       "unit": "kg",
       "category": "Baking"
+    },
+    {
+      "id": "aqua-faba-byproduct",
+      "name": "Aqua faba (byproduct)",
+      "unit": "ml"
     }
   ]
 }
