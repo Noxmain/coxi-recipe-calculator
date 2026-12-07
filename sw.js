@@ -48,6 +48,7 @@ const SHELL_FILES = [
   "js/core/utils.js",
   "js/core/validation.js",
   "js/pdf/documents.js",
+  "js/ui/dom.js",
   "js/ui/export-changes.js",
   "js/ui/fit-input.js",
   "js/ui/icon.js",

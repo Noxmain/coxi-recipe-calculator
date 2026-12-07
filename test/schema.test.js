@@ -64,7 +64,18 @@ test("a recipe without servings and portionWeight is valid", () => {
     name: "Pancakes",
     type: "other",
     ingredients: [{ ingredientId: "flour", amount: 60 }],
-    steps: ["Fry."],
+    steps: "Fry.",
+  });
+});
+
+test("a recipe with line breaks in its steps is valid", () => {
+  assertValid(validateRecipe, {
+    schemaVersion: 1,
+    id: "pancakes",
+    name: "Pancakes",
+    type: "other",
+    ingredients: [{ ingredientId: "flour", amount: 60 }],
+    steps: "1. Mix.\n2. Fry.\n\nServe warm.",
   });
 });
 
@@ -103,7 +114,7 @@ const validRecipe = {
   servings: 4,
   portionWeight: 400,
   ingredients: [{ ingredientId: "onion", amount: 1 }],
-  steps: ["Cook."],
+  steps: "Cook.",
 };
 
 /** @type {Record<string, unknown>} */
@@ -118,8 +129,9 @@ const invalidRecipes = {
   "amount as text": { ...validRecipe, ingredients: [{ ingredientId: "onion", amount: "100" }] },
   "ingredientId with uppercase letters": { ...validRecipe, ingredients: [{ ingredientId: "Onion", amount: 1 }] },
   "old property amountPerPerson": { ...validRecipe, amountPerPerson: 100 },
-  "no steps": { ...validRecipe, steps: [] },
-  "empty step": { ...validRecipe, steps: [""] },
+  "no steps": { ...validRecipe, steps: "" },
+  "steps as a list": { ...validRecipe, steps: ["Cook."] },
+  "steps as a number": { ...validRecipe, steps: 1 },
   "missing id": { ...validRecipe, id: undefined },
 };
 

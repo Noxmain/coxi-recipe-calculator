@@ -26,7 +26,7 @@ const soup = {
     { ingredientId: "potato", amount: 600 },
     { ingredientId: "onion", amount: 1 },
   ],
-  steps: ["Cook."],
+  steps: "Cook.",
 };
 
 /** @type {import("../js/core/types.js").Recipe} */
@@ -38,7 +38,7 @@ const pancakes = {
     { ingredientId: "flour", amount: 60 },
     { ingredientId: "onion", amount: 1 },
   ],
-  steps: ["Fry."],
+  steps: "Fry.",
 };
 
 test("servings default to 1", () => {

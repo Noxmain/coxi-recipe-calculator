@@ -26,7 +26,7 @@
  * @property {number} [servings] Number of people the amounts are written for. Defaults to 1.
  * @property {number} [portionWeight] Weight of one portion in g. Display only.
  * @property {RecipeIngredient[]} ingredients
- * @property {string[]} steps
+ * @property {string} steps The working steps as one text. Line breaks are kept.
  */
 
 /**

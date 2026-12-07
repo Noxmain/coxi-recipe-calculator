@@ -23,6 +23,7 @@ import {
   saveLocalIngredient,
   saveLocalRecipes,
 } from "../storage.js";
+import { downloadJson, el, showNotices } from "../ui/dom.js";
 import { askUnitConversions, createIngredientEditor } from "../ui/ingredient-editor.js";
 
 /** @typedef {import("../core/types.js").Ingredient} Ingredient */
@@ -35,7 +36,6 @@ const searchInput = /** @type {HTMLInputElement} */ (document.querySelector("#in
 const newButton = /** @type {HTMLButtonElement} */ (document.querySelector("#new-ingredient"));
 const importInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-file"));
 const exportButton = /** @type {HTMLButtonElement} */ (document.querySelector("#export-ingredients"));
-const noticesBox = /** @type {HTMLElement} */ (document.querySelector("#notices"));
 
 main();
 
@@ -173,12 +173,8 @@ function start(repoIngredients, repoRecipes) {
 
     listBox.replaceChildren(
       ...groupByCategory(matches).map((group) => {
-        const list = el("ul", "rows");
-        list.append(...group.ingredients.map((item) => ingredientRow(item, local)));
-        const block = document.createElement("section");
-        block.className = "planner-section";
-        block.append(el("h3", "", group.title), list);
-        return block;
+        const list = el("ul", "rows", ...group.ingredients.map((item) => ingredientRow(item, local)));
+        return el("section", "planner-section", el("h3", "", group.title), list);
       }),
     );
   }
@@ -196,19 +192,12 @@ function start(repoIngredients, repoRecipes) {
       button.append(el("span", "recipe-marker", marker));
     }
     button.addEventListener("click", () => openEditor(ingredient));
-
-    const item = el("li", "row recipe-row");
-    item.append(button);
-    return item;
+    return el("li", "row recipe-row", button);
   }
 
   /** Downloads the complete ingredient file with all local changes. */
   function exportFile() {
-    const file = buildIngredientsFile(ingredients);
-    downloadBlob(
-      new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: "application/json" }),
-      "ingredients.json",
-    );
+    downloadJson(buildIngredientsFile(ingredients), "ingredients.json");
   }
 
   /**
@@ -266,39 +255,4 @@ function start(repoIngredients, repoRecipes) {
       importInput.value = "";
     }
   }
-}
-
-/**
- * @param {string[]} messages
- */
-function showNotices(messages) {
-  noticesBox.replaceChildren(...messages.map((message) => el("li", "", message)));
-}
-
-/**
- * Starts a download of a blob under the given file name.
- * @param {Blob} blob
- * @param {string} name
- */
-function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/**
- * @template {keyof HTMLElementTagNameMap} K
- * @param {K} tag
- * @param {string} className
- * @param {string} [text]
- * @returns {HTMLElementTagNameMap[K]}
- */
-function el(tag, className, text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
 }

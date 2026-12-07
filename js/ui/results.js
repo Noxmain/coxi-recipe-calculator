@@ -2,6 +2,7 @@
 // Renders the PDF download buttons and the price estimate on the main page.
 // The shopping list itself is only available as PDF.
 import { formatMoney, formatPercent } from "../core/format.js";
+import { el } from "./dom.js";
 import { createIcon } from "./icon.js";
 
 /** @typedef {import("../core/types.js").PriceSummary} PriceSummary */
@@ -43,10 +44,8 @@ function renderDownloads(downloads) {
  * @returns {HTMLButtonElement}
  */
 function downloadButton(text, onClick) {
-  const button = document.createElement("button");
+  const button = el("button", "download-button", createIcon("download"), text);
   button.type = "button";
-  button.className = "download-button";
-  button.append(createIcon("download"), text);
   button.addEventListener("click", onClick);
   return button;
 }
@@ -84,20 +83,4 @@ function renderSummary(summary) {
       ? ""
       : el("p", "notice-text", "The price estimates are lower bounds, because some ingredients have no price."),
   );
-}
-
-/**
- * Creates an element with an optional class name and children (nodes or text).
- * @param {string} tag
- * @param {string} className Empty string for no class.
- * @param {(Node | string)[]} children
- * @returns {HTMLElement}
- */
-function el(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) {
-    node.className = className;
-  }
-  node.append(...children);
-  return node;
 }

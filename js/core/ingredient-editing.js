@@ -2,7 +2,13 @@
 // Rules for ingredients: checking, building the stored record, creating ingredients from
 // the inventory page, unit conversion of recipes, merging with the ingredients saved in
 // this browser, and grouping. Pure functions, no DOM.
-import { comparableName, compareNullableText, compareText, isPlainObject } from "./utils.js";
+import {
+  comparableName,
+  compareNullableText,
+  compareText,
+  isPlainObject,
+  slugify,
+} from "./utils.js";
 
 /** @typedef {import("./types.js").Ingredient} Ingredient */
 /** @typedef {import("./types.js").Recipe} Recipe */
@@ -111,21 +117,13 @@ export function buildIngredientRecord(draft) {
 }
 
 /**
- * Creates an id from a name: ASCII letters in lowercase, words joined by dashes.
- * If the id is taken, -2, -3, ... is added.
+ * Creates an id from a name. If the id is taken, -2, -3, ... is added.
  * @param {string} name
  * @param {Set<string>} takenIds
  * @returns {string}
  */
 export function createIngredientId(name, takenIds) {
-  const base =
-    name
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "ingredient";
-
+  const base = slugify(name) || "ingredient";
   let id = base;
   for (let counter = 2; takenIds.has(id); counter += 1) {
     id = `${base}-${counter}`;
@@ -165,22 +163,29 @@ export function createNewIngredient(name, unit, takenIds) {
 }
 
 /**
- * Turns the new-ingredient rows of the inventory page into ingredients.
- * Completely empty rows are dropped without a message. Rows with a missing name or unit,
- * an invalid amount or a name that already exists stay in `remaining` and get a warning.
+ * Turns the new-ingredient rows of the inventory page into ingredients and amounts.
+ * Completely empty rows are dropped without a message. A name that already exists, or that
+ * appears in several rows, is not created again: the amounts are added, as long as the units
+ * are the same. A different unit leaves the row in `remaining` with a warning, because
+ * amounts in different units cannot be added. Rows with a missing name or unit, or with an
+ * invalid amount, also stay in `remaining`.
  * @param {NewIngredientDraft[]} drafts
  * @param {Ingredient[]} ingredients The ingredients that exist now.
  * @returns {{
- *   created: { ingredient: Ingredient, amount: number | null }[],
+ *   created: Ingredient[],
+ *   amounts: Record<string, number>,
  *   remaining: NewIngredientDraft[],
  *   warnings: string[]
- * }}
+ * }} `amounts` holds the amount to add to the inventory for each ingredient id, both for
+ *   new and for existing ingredients. Ingredients without an amount are not listed.
  */
 export function createIngredientsFromDrafts(drafts, ingredients) {
   const known = [...ingredients];
   const takenIds = new Set(known.map((ingredient) => ingredient.id));
-  /** @type {{ ingredient: Ingredient, amount: number | null }[]} */
+  /** @type {Ingredient[]} */
   const created = [];
+  /** @type {Record<string, number>} */
+  const amounts = {};
   /** @type {NewIngredientDraft[]} */
   const remaining = [];
   /** @type {string[]} */
@@ -206,21 +211,34 @@ export function createIngredientsFromDrafts(drafts, ingredients) {
       continue;
     }
 
-    if (hasIngredientName(known, name)) {
-      warnings.push(
-        `An ingredient named "${name}" already exists. Use another name, or enter the amount in the existing ingredient.`,
-      );
-      remaining.push(draft);
-      continue;
+    const match = known.find(
+      (ingredient) => comparableName(ingredient.name) === comparableName(name),
+    );
+    /** @type {string} */
+    let id;
+    if (match) {
+      if (match.unit !== unit) {
+        warnings.push(
+          `"${name}" already exists in the unit "${match.unit}". Amounts can only be added when the units are the same.`,
+        );
+        remaining.push(draft);
+        continue;
+      }
+      id = match.id;
+    } else {
+      const ingredient = createNewIngredient(name, unit, takenIds);
+      takenIds.add(ingredient.id);
+      known.push(ingredient);
+      created.push(ingredient);
+      id = ingredient.id;
     }
 
-    const ingredient = createNewIngredient(name, unit, takenIds);
-    takenIds.add(ingredient.id);
-    known.push(ingredient);
-    created.push({ ingredient, amount });
+    if (amount !== null) {
+      amounts[id] = (amounts[id] ?? 0) + amount;
+    }
   }
 
-  return { created, remaining, warnings: [...new Set(warnings)] };
+  return { created, amounts, remaining, warnings: [...new Set(warnings)] };
 }
 
 /**

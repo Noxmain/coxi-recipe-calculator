@@ -35,7 +35,5 @@
       "amount": 10
     }
   ],
-  "steps": [
-    "Mix everything"
-  ]
+  "steps": "Mix everything"
 }

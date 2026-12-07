@@ -13,7 +13,7 @@ function recipeFile(id, ingredientId = "onion") {
       name: id,
       type: /** @type {const} */ ("main"),
       ingredients: [{ ingredientId, amount: 1 }],
-      steps: ["Cook."],
+      steps: "Cook.",
     },
   };
 }

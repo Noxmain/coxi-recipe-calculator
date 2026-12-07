@@ -2,12 +2,12 @@
 // Rules for creating, importing and editing recipes. Pure functions, no DOM.
 // A recipe file has the same shape as recipes/<id>.json (see schemas/recipe.schema.json).
 import { createNewIngredient } from "./ingredient-editing.js";
-import { comparableName, isPlainObject } from "./utils.js";
+import { comparableName, isPlainObject, slugify } from "./utils.js";
 import { isWholeNumberAtLeastOne } from "./planner.js";
 
-// comparableName lives in utils.js. It is re-exported here, so the recipe editor and the
-// tests can keep importing it from this file.
-export { comparableName };
+// comparableName and slugify live in utils.js. They are re-exported here, so the recipe
+// editor and the tests can keep importing them from this file.
+export { comparableName, slugify };
 
 /** @typedef {import("./types.js").Recipe} Recipe */
 /** @typedef {import("./types.js").Ingredient} Ingredient */
@@ -31,26 +31,11 @@ export { comparableName };
  * @property {number} [servings]
  * @property {number} [portionWeight]
  * @property {DraftIngredient[]} ingredients
- * @property {string[]} steps
+ * @property {string} steps The working steps as one text.
  */
 
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RECIPE_TYPES = ["main", "spread", "other"];
-
-/**
- * Turns a name into an id, e.g. "Red Pesto" becomes "red-pesto".
- * Accents are removed and every other character becomes a dash.
- * @param {string} name
- * @returns {string}
- */
-export function slugify(name) {
-  return name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 /**
  * Creates an id from a name that is not in takenIds yet.
@@ -139,8 +124,8 @@ export function validateRecipeDraft(draft, ingredientsById, takenIds) {
     }
   }
 
-  if (!draft.steps.some((step) => step.trim() !== "")) {
-    errors.push("Add at least one working step.");
+  if (draft.steps.trim() === "") {
+    errors.push("Add the working steps.");
   }
   return [...new Set(errors)];
 }
@@ -148,7 +133,8 @@ export function validateRecipeDraft(draft, ingredientsById, takenIds) {
 /**
  * Gives every row of a checked draft its ingredient id. Ingredients that do not exist yet
  * are created from their name and unit. Rows that name the same new ingredient, compared
- * with comparableName, share one ingredient. Call this only after validateRecipeDraft has passed.
+ * with comparableName, become one row: they share the ingredient and their amounts are
+ * added. Call this only after validateRecipeDraft has passed.
  * @param {RecipeDraft} draft
  * @param {Ingredient[]} ingredients All ingredients that exist now.
  * @returns {{ created: Ingredient[], draft: RecipeDraft }} The new ingredients, and the
@@ -156,32 +142,38 @@ export function validateRecipeDraft(draft, ingredientsById, takenIds) {
  */
 export function resolveNewIngredients(draft, ingredients) {
   const takenIds = new Set(ingredients.map((ingredient) => ingredient.id));
-  /** @type {Map<string, string>} Id of each new ingredient, by its comparable name. */
-  const idByName = new Map();
+  /** @type {Map<string, { ingredientId: string, amount: number }>} Row of each new ingredient, by its comparable name. */
+  const rowByName = new Map();
+  /** @type {{ ingredientId: string, amount: number }[]} */
+  const rows = [];
   /** @type {Ingredient[]} */
   const created = [];
 
-  const rows = draft.ingredients.map(({ ingredientId, amount, newIngredient }) => {
+  for (const { ingredientId, amount, newIngredient } of draft.ingredients) {
     if (!newIngredient) {
-      return { ingredientId, amount };
+      rows.push({ ingredientId, amount });
+      continue;
     }
     const key = comparableName(newIngredient.name);
-    if (!idByName.has(key)) {
+    let row = rowByName.get(key);
+    if (!row) {
       const ingredient = createNewIngredient(newIngredient.name, newIngredient.unit, takenIds);
       takenIds.add(ingredient.id);
       created.push(ingredient);
-      idByName.set(key, ingredient.id);
+      row = { ingredientId: ingredient.id, amount: 0 };
+      rowByName.set(key, row);
+      rows.push(row);
     }
-    return { ingredientId: /** @type {string} */ (idByName.get(key)), amount };
-  });
+    row.amount += amount;
+  }
 
   return { created, draft: { ...draft, ingredients: rows } };
 }
 
 /**
  * The content of a recipe file for a checked draft. Empty optional fields are
- * left out, the steps are trimmed and empty steps are removed. Every row must
- * already have an ingredient id (see resolveNewIngredients).
+ * left out. The steps are trimmed at both ends, line breaks inside them are kept.
+ * Every row must already have an ingredient id (see resolveNewIngredients).
  * @param {RecipeDraft} draft
  * @returns {Recipe}
  */
@@ -198,7 +190,7 @@ export function buildRecipeFile(draft) {
     file.portionWeight = draft.portionWeight;
   }
   file.ingredients = draft.ingredients.map(({ ingredientId, amount }) => ({ ingredientId, amount }));
-  file.steps = draft.steps.map((step) => step.trim()).filter((step) => step !== "");
+  file.steps = draft.steps.trim();
   return /** @type {any} */ (file);
 }
 
@@ -216,8 +208,7 @@ export function readRecipeFile(data, ingredientsById) {
     typeof data.name !== "string" ||
     typeof data.type !== "string" ||
     !Array.isArray(data.ingredients) ||
-    !Array.isArray(data.steps) ||
-    !data.steps.every((step) => typeof step === "string")
+    typeof data.steps !== "string"
   ) {
     throw new Error("This file is not a valid recipe.");
   }

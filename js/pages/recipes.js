@@ -14,6 +14,7 @@ import {
   saveLocalIngredient,
   saveLocalRecipe,
 } from "../storage.js";
+import { downloadJson, downloadPdf, el, showNotices } from "../ui/dom.js";
 import { createIcon } from "../ui/icon.js";
 import { createRecipeEditor } from "../ui/recipe-editor.js";
 
@@ -29,7 +30,6 @@ const listBox = /** @type {HTMLElement} */ (document.querySelector("#recipe-list
 const searchInput = /** @type {HTMLInputElement} */ (document.querySelector("#recipe-search"));
 const newButton = /** @type {HTMLButtonElement} */ (document.querySelector("#new-recipe"));
 const fileInput = /** @type {HTMLInputElement} */ (document.querySelector("#recipe-file"));
-const noticesBox = /** @type {HTMLElement} */ (document.querySelector("#notices"));
 
 main();
 
@@ -75,7 +75,10 @@ function start(ingredients, repoRecipes) {
   fileInput.addEventListener("change", importFile);
   showList();
 
-  /** Stores ingredients that a recipe created, so every page uses them. */
+  /**
+   * Stores ingredients that a recipe created, so every page uses them.
+   * @param {Ingredient[]} created
+   */
   function saveCreatedIngredients(created) {
     for (const ingredient of created) {
       saveLocalIngredient(ingredient);
@@ -129,12 +132,8 @@ function start(ingredients, repoRecipes) {
 
     listBox.replaceChildren(
       ...sections.map((section) => {
-        const block = document.createElement("section");
-        block.className = "planner-section";
-        const list = el("ul", "rows");
-        list.append(...section.recipes.map((recipe) => recipeRow(recipe, local)));
-        block.append(el("h3", "", TYPE_TITLES[section.type]), list);
-        return block;
+        const list = el("ul", "rows", ...section.recipes.map((recipe) => recipeRow(recipe, local)));
+        return el("section", "planner-section", el("h3", "", TYPE_TITLES[section.type]), list);
       }),
     );
   }
@@ -156,8 +155,7 @@ function start(ingredients, repoRecipes) {
     const json = downloadButton("JSON");
     json.addEventListener("click", () => {
       // The same content as the file in recipes/, so it can be added by pull request.
-      const blob = new Blob([`${JSON.stringify(recipe, null, 2)}\n`], { type: "application/json" });
-      downloadBlob(blob, `${recipe.id}.json`);
+      downloadJson(recipe, `${recipe.id}.json`);
     });
 
     const pdf = downloadButton("PDF");
@@ -167,12 +165,7 @@ function start(ingredients, repoRecipes) {
       downloadPdf(buildRecipesPdf(entries, ingredientsById), `recipe-${recipe.id}.pdf`);
     });
 
-    const actions = el("div", "recipe-actions");
-    actions.append(json, pdf);
-
-    const item = el("li", "row recipe-row");
-    item.append(open, actions);
-    return item;
+    return el("li", "row recipe-row", open, el("div", "recipe-actions", json, pdf));
   }
 
   async function importFile() {
@@ -200,54 +193,7 @@ function start(ingredients, repoRecipes) {
  * @returns {HTMLButtonElement}
  */
 function downloadButton(text) {
-  const button = document.createElement("button");
+  const button = el("button", "button-link", createIcon("download"), text);
   button.type = "button";
-  button.className = "button-link";
-  button.append(createIcon("download"), text);
   return button;
-}
-
-/**
- * @param {string[]} messages
- */
-function showNotices(messages) {
-  noticesBox.replaceChildren(...messages.map((message) => el("li", "", message)));
-}
-
-/**
- * Creates a PDF from a pdfmake definition and starts the download.
- * @param {Record<string, any>} definition
- * @param {string} name
- */
-function downloadPdf(definition, name) {
-  const pdfMake = /** @type {any} */ (window).pdfMake;
-  pdfMake.createPdf(definition).download(name);
-}
-
-/**
- * Starts a download of a blob under the given file name.
- * @param {Blob} blob
- * @param {string} name
- */
-function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/**
- * @template {keyof HTMLElementTagNameMap} K
- * @param {K} tag
- * @param {string} className
- * @param {string} [text]
- * @returns {HTMLElementTagNameMap[K]}
- */
-function el(tag, className, text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
 }

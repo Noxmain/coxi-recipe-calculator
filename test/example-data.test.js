@@ -36,18 +36,28 @@ test("the example data is consistent", () => {
   assert.deepEqual(errors, []);
 });
 
-test("chili sin carne for 6 people matches the control example", () => {
+test("category names contain no commas, so they never list three or more things", () => {
+  const { ingredients } = readJson("ingredients", "ingredients.json");
+  for (const ingredient of ingredients) {
+    if (ingredient.category !== undefined) {
+      assert.ok(!ingredient.category.includes(","), `"${ingredient.category}" contains a comma`);
+    }
+  }
+});
+
+test("apple crumble for 10 people matches the control example", () => {
   const ingredientsById = indexById(readJson("ingredients", "ingredients.json").ingredients);
-  const chili = readJson("recipes", "chili-sin-carne.json");
+  const crumble = readJson("recipes", "apple-crumble.json");
 
-  const needed = calculateNeededAmounts([{ recipe: chili, portions: 6 }]);
+  const needed = calculateNeededAmounts([{ recipe: crumble, portions: 10 }]);
   const items = buildShoppingItems(needed, {}, ingredientsById);
-  const summary = summarizePrices(items, 6);
+  const summary = summarizePrices(items, 10);
 
-  assertClose(summary.absoluteTotal, 8.085); // shown as 8.09 €, see note below
-  assertClose(summary.absolutePerPerson, 1.3475);
-  assertClose(summary.purchaseTotal, 22.92);
-  assertClose(summary.purchasePerPerson, 3.82);
-  assert.equal(summary.pricedCount, 9);
-  assert.equal(summary.itemCount, 10);
+  // Factor 10 / 320 servings. Only margarine and vanilla sugar have price data.
+  assertClose(summary.absoluteTotal, 25 / 24); // 1.0417 €
+  assertClose(summary.absolutePerPerson, 5 / 48);
+  assertClose(summary.purchaseTotal, 2);
+  assertClose(summary.purchasePerPerson, 0.2);
+  assert.equal(summary.pricedCount, 2);
+  assert.equal(summary.itemCount, 6);
 });

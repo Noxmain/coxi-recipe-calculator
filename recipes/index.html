@@ -89,11 +89,13 @@
 
       <section class="planner-section">
         <h3>Working steps</h3>
-        <ol id="editor-steps" class="step-list"></ol>
-        <button id="add-step" type="button" class="add-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> Add step</button>
+        <textarea id="editor-steps" class="step-text" rows="10" aria-label="Working steps"></textarea>
       </section>
 
       <ul id="editor-errors" class="notices"></ul>
+
+      <!-- Shown above the save buttons when the recipe creates new ingredients. Filled by js/ui/recipe-editor.js. -->
+      <p id="new-ingredient-note" class="muted form-note" hidden></p>
 
       <button id="save-recipe" type="button" class="calculate">Save in this browser</button>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
   </main>
+
+  <!-- Suggestions for the unit field of a recipe row. Filled by js/ui/recipe-editor.js. -->
+  <datalist id="recipe-unit-options"></datalist>
 
   <script src="../vendor/pdfmake/pdfmake.min.js"></script>
   <script src="../vendor/pdfmake/vfs_fonts.js"></script>

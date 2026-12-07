@@ -9,7 +9,7 @@ const soup = {
   type: "main",
   servings: 4,
   ingredients: [{ ingredientId: "onion", amount: 1 }],
-  steps: ["Cook."],
+  steps: "Cook.",
 };
 
 /** @type {import("../js/core/types.js").Recipe} */
@@ -18,7 +18,7 @@ const pancakes = {
   name: "Pancakes",
   type: "other",
   ingredients: [{ ingredientId: "flour", amount: 60 }],
-  steps: ["Fry."],
+  steps: "Fry.",
 };
 
 const recipesById = new Map([

@@ -3,9 +3,14 @@
 // The rules are in js/core/ingredient-editing.js. A changed unit is converted with the
 // factor "amount in the new unit / amount in the old unit", e.g. 1 clove = 3 g gives 3.
 // The page applies the factor to recipes, package sizes and the stored inventory.
-import { buildIngredientRecord, roundAmount, validateIngredientDraft } from "../core/ingredient-editing.js";
-import { createUniqueId } from "../core/recipe-editing.js";
+import {
+  buildIngredientRecord,
+  createIngredientId,
+  roundAmount,
+  validateIngredientDraft,
+} from "../core/ingredient-editing.js";
 import { compareText, existingSpelling } from "../core/utils.js";
+import { el } from "./dom.js";
 
 /** @typedef {import("../core/types.js").Ingredient} Ingredient */
 /** @typedef {import("../core/ingredient-editing.js").IngredientDraft} IngredientDraft */
@@ -181,7 +186,7 @@ export function createIngredientEditor({ onSave, onDiscard, onBack }) {
 
     /** @type {IngredientDraft} */
     const draft = {
-      id: currentId ?? createUniqueId(name, takenIds ?? new Set()),
+      id: currentId ?? createIngredientId(name, takenIds ?? new Set()),
       name,
       unit: unitInput.value.trim(),
       // A category or shop that differs only in case or spaces from an existing one
@@ -236,8 +241,7 @@ export function askUnitConversions(changes) {
   const items = changes.map((change) => {
     const { line, oldInput, newInput } = conversionLine(change.oldUnit, change.newUnit);
     const affected = el("p", "muted", "");
-    const block = el("div", "unit-change");
-    block.append(el("p", "", `${change.name}: the unit changes.`), line, affected);
+    const block = el("div", "unit-change", el("p", "", `${change.name}: the unit changes.`), line, affected);
 
     const refresh = () => {
       const factor = factorFrom(oldInput, newInput);
@@ -282,8 +286,7 @@ export function askUnitConversions(changes) {
 function conversionLine(oldUnit, newUnit) {
   const oldInput = numberInput(`Amount in ${oldUnit}`);
   const newInput = numberInput(`Amount in ${newUnit}`);
-  const line = el("p", "unit-conversion", "");
-  line.append(oldInput, ` ${oldUnit} = `, newInput, ` ${newUnit}`);
+  const line = el("p", "unit-conversion", oldInput, ` ${oldUnit} = `, newInput, ` ${newUnit}`);
   return { line, oldInput, newInput };
 }
 
@@ -292,7 +295,7 @@ function conversionLine(oldUnit, newUnit) {
  * @returns {HTMLInputElement}
  */
 function numberInput(label) {
-  const input = document.createElement("input");
+  const input = el("input");
   input.type = "number";
   input.min = "0";
   input.step = "any";
@@ -308,18 +311,4 @@ function numberInput(label) {
 function optionalNumber(input) {
   const text = input.value.trim();
   return text === "" ? undefined : Number(text);
-}
-
-/**
- * @template {keyof HTMLElementTagNameMap} K
- * @param {K} tag
- * @param {string} className
- * @param {string} [text]
- * @returns {HTMLElementTagNameMap[K]}
- */
-function el(tag, className, text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
 }

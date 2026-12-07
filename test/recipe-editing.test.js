@@ -23,7 +23,7 @@ const draft = {
   type: "spread",
   servings: 8,
   ingredients: [{ ingredientId: "onion", amount: 1 }],
-  steps: ["Blend."],
+  steps: "Blend.",
 };
 
 test("slugify makes kebab-case ids and removes accents", () => {
@@ -132,9 +132,9 @@ test("a portion weight of 0 is rejected", () => {
   assert.match(errors.join(" "), /Portion weight/);
 });
 
-test("steps that are empty do not count", () => {
-  const errors = validateRecipeDraft({ ...draft, steps: ["   "] }, ingredientsById, null);
-  assert.match(errors.join(" "), /working step/);
+test("working steps that are only spaces do not count", () => {
+  const errors = validateRecipeDraft({ ...draft, steps: "   \n  " }, ingredientsById, null);
+  assert.match(errors.join(" "), /working steps/);
 });
 
 test("a new recipe must not use an existing id", () => {
@@ -147,7 +147,7 @@ test("an invalid id is rejected", () => {
   assert.match(errors.join(" "), /lowercase letters/);
 });
 
-test("new ingredients are created with ids, and rows with the same name share one", () => {
+test("new ingredients are created with ids, and rows with the same name become one row", () => {
   const existing = [{ id: "basil", name: "Sweet basil", unit: "g" }];
   const result = resolveNewIngredients(
     {
@@ -163,12 +163,11 @@ test("new ingredients are created with ids, and rows with the same name share on
   assert.deepEqual(result.created, [{ id: "basil-2", name: "Basil", unit: "g" }]);
   assert.deepEqual(result.draft.ingredients, [
     { ingredientId: "onion", amount: 1 },
-    { ingredientId: "basil-2", amount: 5 },
-    { ingredientId: "basil-2", amount: 3 },
+    { ingredientId: "basil-2", amount: 8 },
   ]);
 });
 
-test("typing variants of one new name create one ingredient", () => {
+test("typing variants of one new name create one ingredient with the added amount", () => {
   const result = resolveNewIngredients(
     {
       ...draft,
@@ -181,10 +180,7 @@ test("typing variants of one new name create one ingredient", () => {
     ingredients,
   );
   assert.equal(result.created.length, 1);
-  assert.deepEqual(
-    result.draft.ingredients.map((entry) => entry.ingredientId),
-    ["sea-salt", "sea-salt", "sea-salt"],
-  );
+  assert.deepEqual(result.draft.ingredients, [{ ingredientId: "sea-salt", amount: 6 }]);
 });
 
 test("a recipe without new ingredients creates nothing", () => {
@@ -205,10 +201,10 @@ test("the recipe file of a resolved draft has no new-ingredient fields", () => {
   assert.deepEqual(file.ingredients, [{ ingredientId: "basil", amount: 2 }]);
 });
 
-test("the recipe file leaves out an empty portion weight and trims the steps", () => {
-  const file = buildRecipeFile({ ...draft, name: " Red Pesto ", steps: ["  Blend.  ", " "] });
+test("the recipe file leaves out an empty portion weight and trims the name and steps", () => {
+  const file = buildRecipeFile({ ...draft, name: " Red Pesto ", steps: "  Blend.\n\nServe.  " });
   assert.equal(file.name, "Red Pesto");
-  assert.deepEqual(file.steps, ["Blend."]);
+  assert.equal(file.steps, "Blend.\n\nServe.");
   assert.equal("portionWeight" in file, false);
   assert.equal(file.schemaVersion, 1);
 });
@@ -226,7 +222,7 @@ test("an imported recipe file is read and normalized", () => {
       name: "Pancakes",
       type: "other",
       ingredients: [{ ingredientId: "onion", amount: 2 }],
-      steps: ["Fry."],
+      steps: "Fry.",
     },
     ingredientsById,
   );
@@ -244,7 +240,7 @@ test("an imported recipe with an unknown ingredient is rejected with the reason"
           name: "Soup",
           type: "main",
           ingredients: [{ ingredientId: "leek", amount: 1 }],
-          steps: ["Cook."],
+          steps: "Cook.",
         },
         ingredientsById,
       ),
@@ -252,9 +248,27 @@ test("an imported recipe with an unknown ingredient is rejected with the reason"
   );
 });
 
+test("a recipe with the old list of steps is not accepted", () => {
+  assert.throws(
+    () =>
+      readRecipeFile(
+        {
+          schemaVersion: 1,
+          id: "soup",
+          name: "Soup",
+          type: "main",
+          ingredients: [{ ingredientId: "onion", amount: 1 }],
+          steps: ["Cook."],
+        },
+        ingredientsById,
+      ),
+    /not a valid recipe/,
+  );
+});
+
 test("a file without schemaVersion is not a recipe", () => {
   assert.throws(
-    () => readRecipeFile({ id: "soup", name: "Soup", type: "main", ingredients: [], steps: [] }, ingredientsById),
+    () => readRecipeFile({ id: "soup", name: "Soup", type: "main", ingredients: [], steps: "" }, ingredientsById),
     /not a valid recipe/,
   );
 });

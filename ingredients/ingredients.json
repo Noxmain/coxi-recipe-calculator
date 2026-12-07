@@ -23,7 +23,7 @@
       "id": "plant-oil",
       "name": "Plant oil",
       "unit": "L",
-      "category": "Oil and vinegar",
+      "category": "Oils and sauces",
       "packageSize": 1,
       "packagePrice": 1.8,
       "whereToBuy": "Supermarket"
@@ -32,7 +32,7 @@
       "id": "herbs-de-provence",
       "name": "Herbs de provence",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "vanilla-sugar",
@@ -47,37 +47,37 @@
       "id": "chilli-powder",
       "name": "Chilli powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "curry-powder",
       "name": "Curry powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "cinnamon-powder",
       "name": "Cinnamon powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "garam-masala",
       "name": "Garam masala",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "cloves",
       "name": "Cloves",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "star-aniseeds",
       "name": "Star aniseeds",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "rum-aroma",
@@ -107,51 +107,51 @@
       "id": "caraway",
       "name": "Caraway",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "ajwain-seeds",
       "name": "Ajwain seeds",
       "unit": "g",
-      "category": "Spices",
+      "category": "Spices and seasonings",
       "whereToBuy": "Asia shop"
     },
     {
       "id": "garlic-powder",
       "name": "Garlic powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "black-pepper",
       "name": "Black pepper",
       "unit": "g",
-      "category": "Spices",
+      "category": "Spices and seasonings",
       "whereToBuy": "Supermarket"
     },
     {
       "id": "nutmeg-powder",
       "name": "Nutmeg powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "vegetable-broth-powder",
       "name": "Vegetable broth powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "msg-powder",
       "name": "MSG powder",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "pasta",
       "name": "Pasta",
       "unit": "kg",
-      "category": "Pantry items",
+      "category": "Dry goods",
       "packageSize": 0.5,
       "packagePrice": 0.7,
       "whereToBuy": "Supermarket"
@@ -160,8 +160,8 @@
       "id": "chickpeas-drained-weight",
       "name": "Chickpeas (drained weight)",
       "unit": "kg",
-      "category": "Tinned food",
-      "packageSize": 265,
+      "category": "Tins and jars",
+      "packageSize": 0.265,
       "packagePrice": 0.6,
       "whereToBuy": "Supermarket"
     },
@@ -169,13 +169,13 @@
       "id": "red-lentils",
       "name": "Red lentils (dry)",
       "unit": "kg",
-      "category": "Pantry items"
+      "category": "Dry goods"
     },
     {
       "id": "salt",
       "name": "Salt",
       "unit": "g",
-      "category": "Spices",
+      "category": "Spices and seasonings",
       "packageSize": 500,
       "packagePrice": 0.3,
       "whereToBuy": "Supermarket"
@@ -184,13 +184,13 @@
       "id": "olives-drained-weight",
       "name": "Olives (drained weight)",
       "unit": "g",
-      "category": "Tinned food"
+      "category": "Tins and jars"
     },
     {
       "id": "passata",
       "name": "Passata",
       "unit": "g",
-      "category": "Pantry items",
+      "category": "Tins and jars",
       "packageSize": 500,
       "packagePrice": 0.7,
       "whereToBuy": "Supermarket"
@@ -199,19 +199,19 @@
       "id": "coconut-milk",
       "name": "Coconut milk",
       "unit": "L",
-      "category": "Tinned food"
+      "category": "Tins and jars"
     },
     {
       "id": "coconut-cream",
       "name": "Coconut cream",
       "unit": "L",
-      "category": "Tinned food"
+      "category": "Tins and jars"
     },
     {
       "id": "margarine",
       "name": "Margarine",
       "unit": "kg",
-      "category": "Pantry items",
+      "category": "Baking",
       "packageSize": 0.5,
       "packagePrice": 1.6,
       "whereToBuy": "Supermarket"
@@ -220,7 +220,7 @@
       "id": "soy-milk-without-sugar",
       "name": "Soy milk (without sugar)",
       "unit": "L",
-      "category": "Vegan milk",
+      "category": "Drinks",
       "packageSize": 1,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -229,7 +229,7 @@
       "id": "oat-milk-without-sugar",
       "name": "Oat milk (without sugar)",
       "unit": "L",
-      "category": "Vegan milk",
+      "category": "Drinks",
       "packageSize": 1,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -238,7 +238,7 @@
       "id": "rice-milk",
       "name": "Rice milk",
       "unit": "L",
-      "category": "Vegan milk",
+      "category": "Drinks",
       "packageSize": 1,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -247,13 +247,13 @@
       "id": "sweet-chili-sauce-dipping",
       "name": "Sweet chili sauce (dipping)",
       "unit": "L",
-      "category": "Pantry items"
+      "category": "Oils and sauces"
     },
     {
       "id": "worcester-sauce",
       "name": "Worcester sauce",
       "unit": "ml",
-      "category": "Spices"
+      "category": "Oils and sauces"
     },
     {
       "id": "sunflower-seeds",
@@ -271,7 +271,7 @@
       "id": "spekulatius-biscuits",
       "name": "Spekulatius biscuits",
       "unit": "kg",
-      "category": "Pantry items"
+      "category": "Sweets and snacks"
     },
     {
       "id": "tea-mixed",
@@ -283,20 +283,20 @@
       "id": "jam-mixed",
       "name": "Jam (mixed)",
       "unit": "g",
-      "category": "Pantry items",
+      "category": "Sweets and snacks",
       "whereToBuy": "Supermarket"
     },
     {
       "id": "rice-cakes",
       "name": "Rice cakes",
       "unit": "g",
-      "category": "Pantry items"
+      "category": "Sweets and snacks"
     },
     {
       "id": "aubergine",
       "name": "Aubergine",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 500,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -305,7 +305,7 @@
       "id": "olive-oil",
       "name": "Olive oil",
       "unit": "ml",
-      "category": "Oil and vinegar"
+      "category": "Oils and sauces"
     },
     {
       "id": "tahini",
@@ -317,20 +317,20 @@
       "id": "lemon-juice",
       "name": "Lemon juice",
       "unit": "ml",
-      "category": "Oil and vinegar"
+      "category": "Oils and sauces"
     },
     {
       "id": "garlic",
       "name": "Garlic",
       "unit": "bulb",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "whereToBuy": "Supermarket"
     },
     {
       "id": "onion",
       "name": "Onion",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 1000,
       "packagePrice": 1.4,
       "whereToBuy": "Supermarket"
@@ -339,7 +339,7 @@
       "id": "carrots",
       "name": "Carrots",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 1000,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -348,7 +348,7 @@
       "id": "minced-soy-dry",
       "name": "Minced soy (dry)",
       "unit": "g",
-      "category": "Pantry items",
+      "category": "Dry goods",
       "packageSize": 300,
       "packagePrice": 2.8,
       "whereToBuy": "Supermarket"
@@ -357,7 +357,7 @@
       "id": "soy-sauce",
       "name": "Soy sauce",
       "unit": "ml",
-      "category": "Pantry items",
+      "category": "Oils and sauces",
       "packageSize": 250,
       "packagePrice": 2
     },
@@ -365,42 +365,44 @@
       "id": "basil-fresh",
       "name": "Basil (fresh)",
       "unit": "g",
-      "category": "Herbs (fresh)"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "dried-tomato-oil-byproduct",
-      "name": "Dried tomato oil  (byproduct)",
-      "unit": "ml"
+      "name": "Dried tomato oil (byproduct)",
+      "unit": "ml",
+      "category": "Oils and sauces"
     },
     {
       "id": "dried-tomatos-in-oil",
-      "name": "Dried tomatos (in oil)",
+      "name": "Dried tomatoes (in oil)",
       "unit": "g",
-      "category": "Tinned food"
+      "category": "Tins and jars"
     },
     {
       "id": "tomato-paste",
       "name": "Tomato paste",
       "unit": "g",
-      "category": "Pantry items",
+      "category": "Tins and jars",
       "whereToBuy": "Asia shop"
     },
     {
       "id": "parsley-fresh",
       "name": "Parsley (fresh)",
       "unit": "g",
-      "category": "Herbs (fresh)"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "chives-fresh",
       "name": "Chives (fresh)",
       "unit": "g",
-      "category": "Herbs (fresh)"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "water",
       "name": "Water",
-      "unit": "ml"
+      "unit": "ml",
+      "category": "Drinks"
     },
     {
       "id": "amaretto",
@@ -424,13 +426,13 @@
       "id": "spekulatius-spice",
       "name": "Spekulatius spice",
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices and seasonings"
     },
     {
       "id": "broccoli",
       "name": "Broccoli",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 500,
       "packagePrice": 1.5,
       "whereToBuy": "Supermarket"
@@ -439,34 +441,34 @@
       "id": "ginger",
       "name": "Ginger",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "whereToBuy": "Supermarket"
     },
     {
       "id": "shiitake-mushrooms",
       "name": "Shiitake mushrooms",
       "unit": "g",
-      "category": "Vegetables"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "rice-dry",
       "name": "Rice (dry)",
       "unit": "g",
-      "category": "Pantry items",
-      "packageSize": 1,
+      "category": "Dry goods",
+      "packageSize": 1000,
       "packagePrice": 2.5
     },
     {
       "id": "rice-vinigar-mirin",
       "name": "Rice vinegar (mirin)",
       "unit": "ml",
-      "category": "Oil and vinegar"
+      "category": "Oils and sauces"
     },
     {
       "id": "bell-pepper",
       "name": "Bell pepper",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 500,
       "packagePrice": 2.5,
       "whereToBuy": "Supermarket"
@@ -475,13 +477,13 @@
       "id": "tofu",
       "name": "Tofu",
       "unit": "g",
-      "category": "Refrigerated items"
+      "category": "Chilled goods"
     },
     {
       "id": "bean-sprouts",
       "name": "Bean sprouts",
       "unit": "g",
-      "category": "Herbs (fresh)"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "brown-sugar",
@@ -496,32 +498,32 @@
       "id": "spring-onion",
       "name": "Spring onion",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "whereToBuy": "Supermarket"
     },
     {
       "id": "enokii-mushrooms",
-      "name": "Enokii mushrooms",
+      "name": "Enoki mushrooms",
       "unit": "g",
-      "category": "Vegetables"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "vegan-mushroom-stir-fry-sauce",
       "name": "Vegan mushroom stir fry sauce",
       "unit": "ml",
-      "category": "Spices"
+      "category": "Oils and sauces"
     },
     {
       "id": "edamame-peeled",
       "name": "Edamame (peeled)",
       "unit": "g",
-      "category": "Refrigerated items"
+      "category": "Chilled goods"
     },
     {
       "id": "seawheat-sheets",
       "name": "Seawheat sheets",
       "unit": "g",
-      "category": "Pantry items"
+      "category": "Dry goods"
     },
     {
       "id": "sesame-seeds",
@@ -533,7 +535,7 @@
       "id": "potatoes",
       "name": "Potatoes",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 2000,
       "packagePrice": 2.7,
       "whereToBuy": "Supermarket"
@@ -542,7 +544,7 @@
       "id": "zucchini",
       "name": "Zucchini",
       "unit": "g",
-      "category": "Vegetables",
+      "category": "Fruit and vegetables",
       "packageSize": 350,
       "packagePrice": 0.8,
       "whereToBuy": "Supermarket"
@@ -551,7 +553,7 @@
       "id": "oat-milk",
       "name": "Oat milk",
       "unit": "L",
-      "category": "Vegan milk",
+      "category": "Drinks",
       "packageSize": 1,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
@@ -560,10 +562,64 @@
       "id": "soy-milk",
       "name": "Soy milk",
       "unit": "L",
-      "category": "Vegan milk",
+      "category": "Drinks",
       "packageSize": 1,
       "packagePrice": 1,
       "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "marjoram",
+      "name": "Marjoram",
+      "unit": "g",
+      "category": "Spices and seasonings",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "paprika-powder-sweet",
+      "name": "Paprika powder (sweet)",
+      "unit": "g",
+      "category": "Spices and seasonings",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "roast-sauce",
+      "name": "Roast sauce",
+      "unit": "g",
+      "category": "Oils and sauces"
+    },
+    {
+      "id": "brew-bites-chunks",
+      "name": "Brew Bites Chunks",
+      "unit": "kg",
+      "category": "Chilled goods",
+      "packageSize": 24,
+      "packagePrice": 319,
+      "whereToBuy": "Online"
+    },
+    {
+      "id": "paprika-powder-spicy",
+      "name": "Paprika powder (spicy)",
+      "unit": "g",
+      "category": "Spices and seasonings",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "apples",
+      "name": "Apples",
+      "unit": "kg",
+      "category": "Fruit and vegetables"
+    },
+    {
+      "id": "wheat-flour",
+      "name": "Wheat flour",
+      "unit": "kg",
+      "category": "Baking"
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "unit": "kg",
+      "category": "Baking"
     }
   ]
 }

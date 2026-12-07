@@ -128,8 +128,8 @@ function recipeContent({ recipe, portions, date }, ingredientsById) {
       layout: "lightHorizontalLines",
     },
     { text: "Working steps", style: "heading" },
-    // Each step gets its own paragraph with space below it.
-    { ol: recipe.steps.map((step) => ({ text: step, margin: [0, 0, 0, 8] })) },
+    // The steps are one text. Its line breaks are kept, without numbering.
+    { text: recipe.steps, margin: [0, 0, 0, 8] },
   ];
 }
 

@@ -6,6 +6,7 @@ import { buildChangeFiles } from "../core/export-changes.js";
 import { indexById } from "../core/utils.js";
 import { loadAppData } from "../data.js";
 import { loadStoredInventory, readLocalIngredients, readLocalRecipes } from "../storage.js";
+import { downloadJson } from "./dom.js";
 
 /** @typedef {import("../core/export-changes.js").ChangeFile} ChangeFile */
 
@@ -45,22 +46,7 @@ async function collectChanges() {
 /** Downloads the files one after another. A short pause keeps the browser from dropping downloads. */
 async function exportChanges() {
   for (const file of files) {
-    const blob = new Blob([`${JSON.stringify(file.content, null, 2)}\n`], { type: "application/json" });
-    downloadBlob(blob, file.fileName);
+    downloadJson(file.content, file.fileName);
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
-}
-
-/**
- * Starts a download of a blob under the given file name.
- * @param {Blob} blob
- * @param {string} name
- */
-function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

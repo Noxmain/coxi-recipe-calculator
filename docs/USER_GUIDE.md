@@ -62,6 +62,8 @@ After calculating, four buttons create PDF files:
 | **Labels PDF** | Labels for the containers, one per planned recipe, with the ingredient names but without amounts. Six rows and two columns fit on one A4 page. Cut them out and fill in the allergens by hand with a highlighter. |
 | **Shopping list PDF** | The shopping list grouped by shop, with the needed amount, the amount in stock, the amount to buy, the number of packages and an empty box to tick off each item. At the end is the price estimate. |
 
+Amounts are shown with up to four decimals, for example `0.0075 bulb`. Prices are shown with two decimals.
+
 #### Price estimate
 
 Below the buttons you see:
@@ -111,7 +113,9 @@ The amounts are always in the unit of the ingredient (for example grams, pieces 
 
 - **Discard new ingredients** removes all rows that are not saved yet.
 - Rows without a name or without a unit stay on the page, and a message appears below them. Completely empty rows are ignored.
-- A name that already exists is not created again. Capital letters and spaces do not count: "bread", " Bread" and "Br ead" all count as "Bread". Use another name, or enter the amount in the existing ingredient.
+- **A name that already exists:** capital letters and spaces do not count, so "bread", " Bread" and "Br ead" all count as "Bread". If the unit of the row is the same as the unit of the existing ingredient, the amount is added to the amount you already have. Example: you have 200 g of bread and add 100 g of "bread", the stock becomes 300 g.
+- **A different unit:** if the unit differs from the unit of the existing ingredient, the amounts cannot be added. The row stays on the page with a message. Change the unit of the row to the unit of the ingredient, or use another name.
+- If you add several rows with the same name at once, they become one ingredient and their amounts are added, as long as the units are the same.
 - New ingredients are marked "Saved in this browser only" on the ingredients page.
 - Rows that are not saved yet are lost when you leave the page.
 
@@ -134,14 +138,15 @@ Click a recipe to edit it.
 - **Servings (people):** the number of people the ingredient amounts are written for.
 - **Portion weight (g):** optional. The weight of one finished portion. It is shown on the recipe PDF.
 - **Ingredients:** search for an ingredient, enter the amount, remove a row with **×**. The unit of the ingredient is shown next to the amount. When the app looks for an ingredient, capital letters and spaces do not matter: "bread", " Bread" and "Br ead" all find "Bread".
-  - **New ingredient:** type a name that is not in the list yet. The unit field becomes a text field. Enter the unit, for example `g` or `clove`. Above **Save in this browser** the app lists the new ingredients. They are created when you press **Save in this browser** or **Download recipe file**. Two rows with the same new name create one ingredient.
+  - **New ingredient:** type a name that is not in the list yet. The unit field becomes a text field. Enter the unit, for example `g` or `clove`. Above **Save in this browser** the app lists the new ingredients. They are created when you press **Save in this browser** or **Download recipe file**.
+  - Two rows with the same new name create one ingredient, and their amounts are added. If the units of the two rows are different, a message asks you to correct them.
   - A new ingredient needs a unit. Without a unit the recipe is not saved, and a message names the ingredient.
   - Rows that are completely empty are ignored. A row with an amount or a unit but no ingredient name shows a message.
-- **Working steps:** one text box per step.
+- **Working steps:** one text box for all steps. Separate paragraphs with an empty line. If you want numbers, write them yourself, for example "1. Mix the flour. 2. Add the milk." or one number per line.
 
 If you change the servings or the portion weight, the button **Scale ingredients** appears next to the heading "Ingredients". Press it to multiply all amounts by the change. Nothing is saved until you press **Save in this browser**.
 
-**Save in this browser** saves the recipe on this device, and the main page uses it after a reload. **Download recipe file** downloads the recipe as a file in the format of the repository, for example `red-pesto.json`.
+**Save in this browser** saves the recipe on this device, and the main page uses it after a reload. **Download recipe file** downloads the recipe as a file in the format of the repository, for example `pesto-rosso.json`.
 
 **Discard local changes** (for recipes from the repository) or **Delete recipe** (for your own recipes) removes the saved version from this browser.
 
@@ -152,7 +157,7 @@ Recipes that you want other people to use must be added to the repository. Only 
 **Steps:**
 
 1. Create or change the recipe on the recipe page and check it.
-2. Press **Download recipe file**. You get a file such as `red-pesto.json`.
+2. Press **Download recipe file**. You get a file such as `pesto-rosso.json`.
 3. Put the file into the folder `recipes/` of your copy of the repository.
 4. If the recipe uses ingredients that you created in the app, press **Export all local changes** in the settings menu. It creates a file for the recipe and an `ingredients.json` file with the complete list. Put them into `recipes/` and `ingredients/` of your copy of the repository. If the recipe uses only repository ingredients, this step is not needed.
 5. Commit the changes to a new branch and open a pull request on GitHub.
@@ -169,19 +174,36 @@ Open it with **Edit ingredients** in the settings menu.
 
 - The ingredients are listed by category. Use the search field to filter them.
 - Each ingredient has:
-  - **Unit:** the one unit used everywhere for this ingredient. Examples: `g`, `ml`, `piece`, `can`, `clove`.
-  - **Category:** used to group the lists.
+  - **Unit:** the one unit used everywhere for this ingredient. Examples: `g`, `ml`, `piece`, `can`, `clove`, `bulb`. Liter is written as `L`.
+  - **Category:** used to group the lists. The categories follow the departments of a supermarket, so the shopping list is easier to walk through (see below).
   - **Package size and package price:** both are needed to calculate costs. Enter them in the unit of the ingredient.
   - **Shop:** where you buy it.
 - **+ New ingredient** creates an ingredient. Its id is made from the name.
 - **Export ingredients file** downloads the complete list, including all your changes.
 - **Import ingredients file** loads a list from someone else. Entries that match the repository version are not stored again.
 
+### Categories
+
+The categories are not kept in a separate list. They are the categories that your ingredients use. The repository uses these ten:
+
+- Fruit and vegetables
+- Dry goods
+- Tins and jars
+- Oils and sauces
+- Spices and seasonings
+- Baking
+- Nuts and seeds
+- Sweets and snacks
+- Chilled goods
+- Drinks
+
+Use one of these names for a new ingredient, so it lands in the right group. Do not use commas in category names. A new category name is also allowed. It appears as soon as an ingredient uses it, and the groups are sorted alphabetically.
+
 ### Names, categories and shops
 
 - A name that is already used by another ingredient is refused. Capital letters and spaces do not count, so "Bread" and "bread " are the same name.
 - Categories and shops follow the same rule. If you type "weekly market" and "Weekly market" already exists, the app keeps the spelling that is already in use. Categories that differ only in capital letters or spaces are shown in one group.
-- Units are not compared this way. Each unit is written as you type it, so keep the same spelling in all ingredients, for example always `g`, not `G`.
+- Units are not compared this way. Each unit is written as you type it, so keep the same spelling in all ingredients, for example always `g`, not `G`, and always `L` for liter.
 - The import does not change names, categories or shops. An ingredient is recognised by its id. An imported "Chick peas" with a different id stays a second ingredient next to "Chickpeas".
 
 ### Changing the unit

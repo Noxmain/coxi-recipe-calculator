@@ -14,6 +14,7 @@ import {
   validateRecipeDraft,
 } from "../core/recipe-editing.js";
 import { compareText, indexById } from "../core/utils.js";
+import { downloadJson, el } from "./dom.js";
 import { createIcon } from "./icon.js";
 
 /** @typedef {import("../core/types.js").Ingredient} Ingredient */
@@ -53,24 +54,17 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   const portionInput = /** @type {HTMLInputElement} */ (document.querySelector("#recipe-portion-weight"));
   const scaleButton = /** @type {HTMLButtonElement} */ (document.querySelector("#scale-button"));
   const ingredientsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-ingredients"));
-  const stepsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-steps"));
+  const stepsInput = /** @type {HTMLTextAreaElement} */ (document.querySelector("#editor-steps"));
+  const unitOptions = /** @type {HTMLDataListElement} */ (document.querySelector(`#${UNIT_LIST_ID}`));
+  const newIngredientNote = /** @type {HTMLElement} */ (document.querySelector("#new-ingredient-note"));
   const errorsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-errors"));
   const saveButton = /** @type {HTMLButtonElement} */ (document.querySelector("#save-recipe"));
+  const downloadButton = /** @type {HTMLButtonElement} */ (document.querySelector("#download-recipe"));
   const discardButton = /** @type {HTMLButtonElement} */ (document.querySelector("#discard-recipe"));
   const discardText = /** @type {HTMLElement} */ (document.querySelector("#discard-label"));
 
   /** Ingredients that exist, including the ones created in this session. */
   const known = [...ingredients];
-
-  /** Suggestions for the unit of a new ingredient, the same as on the inventory page. */
-  const unitOptions = document.createElement("datalist");
-  unitOptions.id = UNIT_LIST_ID;
-  document.body.append(unitOptions);
-
-  /** Note above the save button that lists the ingredients the recipe creates. */
-  const newIngredientNote = el("p", "muted", "");
-  newIngredientNote.hidden = true;
-  saveButton.before(newIngredientNote);
 
   /** Id of the recipe. Null for a new recipe until its first successful save or download. */
   let currentId = /** @type {string | null} */ (null);
@@ -87,14 +81,11 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   document.querySelector("#add-ingredient")?.addEventListener("click", () => {
     addIngredientRow(null).focus();
   });
-  document.querySelector("#add-step")?.addEventListener("click", () => {
-    addStepRow("").focus();
-  });
   servingsInput.addEventListener("input", updateScaleButton);
   portionInput.addEventListener("input", updateScaleButton);
   scaleButton.addEventListener("click", scaleToNewValues);
   saveButton.addEventListener("click", save);
-  document.querySelector("#download-recipe")?.addEventListener("click", download);
+  downloadButton.addEventListener("click", download);
   discardButton.addEventListener("click", () => {
     if (currentId !== null) onDiscard(currentId);
   });
@@ -122,13 +113,7 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
       addIngredientRow(null);
     }
 
-    stepsBox.replaceChildren();
-    for (const step of recipe?.steps ?? []) {
-      addStepRow(step);
-    }
-    if (stepsBox.children.length === 0) {
-      addStepRow("");
-    }
+    stepsInput.value = recipe?.steps ?? "";
 
     discardButton.hidden = discardLabel === null;
     // Only the text changes, so the trash icon in front of it stays.
@@ -197,9 +182,6 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
    * @returns {HTMLInputElement} The search field of the new row.
    */
   function addIngredientRow(entry) {
-    const item = el("li", "row ingredient-row");
-
-    const field = el("div", "row-recipe-field");
     const search = el("input", "row-recipe");
     search.type = "text";
     search.placeholder = "Search ingredient…";
@@ -207,15 +189,14 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     search.setAttribute("aria-label", "Ingredient");
     const options = el("ul", "row-options");
     options.hidden = true;
-    field.append(search, options);
+    const field = el("div", "row-recipe-field", search, options);
 
-    const amountLabel = el("label", "row-portions");
     const amount = el("input", "row-portions-input");
     amount.type = "number";
     amount.min = "0";
     amount.step = "any";
     amount.setAttribute("aria-label", "Amount");
-    amountLabel.append(amount);
+    const amountLabel = el("label", "row-portions", amount);
 
     const unitText = el("span", "ingredient-unit muted");
     const unitInput = el("input", "ingredient-unit-input");
@@ -224,10 +205,11 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     unitInput.setAttribute("list", UNIT_LIST_ID);
     unitInput.setAttribute("aria-label", "Unit");
 
-    const remove = el("button", "row-delete");
-    remove.append(createIcon("close"));
+    const remove = el("button", "row-delete", createIcon("close"));
     remove.type = "button";
     remove.setAttribute("aria-label", "Remove ingredient");
+
+    const item = el("li", "row ingredient-row", field, amountLabel, unitText, unitInput, remove);
 
     /** Shows the unit as text for a known ingredient, and as a text field for every other row. */
     function showUnit() {
@@ -243,6 +225,8 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
       unitText.textContent = ingredient.unit;
       options.hidden = true;
       showUnit();
+      // Setting the value does not fire an input event, so the note is updated here.
+      updateNewIngredientNote();
     }
 
     function showOptions() {
@@ -301,30 +285,8 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     }
     showUnit();
 
-    item.append(field, amountLabel, unitText, unitInput, remove);
     ingredientsBox.append(item);
     return search;
-  }
-
-  /**
-   * Adds one working step as a text area with a remove button.
-   * @param {string} text
-   * @returns {HTMLTextAreaElement}
-   */
-  function addStepRow(text) {
-    const item = el("li", "step-row");
-    const area = el("textarea", "step-text");
-    area.rows = 2;
-    area.value = text;
-    area.setAttribute("aria-label", "Working step");
-    const remove = el("button", "row-delete");
-    remove.append(createIcon("close"));
-    remove.type = "button";
-    remove.setAttribute("aria-label", "Remove step");
-    remove.addEventListener("click", () => item.remove());
-    item.append(area, remove);
-    stepsBox.append(item);
-    return area;
   }
 
   /**
@@ -358,7 +320,6 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
       }
     }
 
-    const steps = [...stepsBox.querySelectorAll("textarea")].map((area) => area.value);
     const { servings, portionWeight } = currentScaleValues();
 
     return {
@@ -368,7 +329,7 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
       servings,
       portionWeight,
       ingredients: entries,
-      steps,
+      steps: stepsInput.value,
     };
   }
 
@@ -404,6 +365,8 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
 
     const resolved = resolveNewIngredients(draft, known);
     currentId = draft.id;
+    // The id is fixed now. Later checks must not count it as a new, taken id.
+    takenIds = null;
     return { recipe: buildRecipeFile(resolved.draft), created: resolved.created };
   }
 
@@ -426,14 +389,7 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
       onIngredientsCreated(result.created);
     }
     updateNewIngredientNote();
-
-    const blob = new Blob([`${JSON.stringify(result.recipe, null, 2)}\n`], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${result.recipe.id}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadJson(result.recipe, `${result.recipe.id}.json`);
   }
 
   /** @param {string[]} messages */
@@ -442,19 +398,4 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   }
 
   return { open };
-}
-
-/**
- * Creates an element with a class name and optional text.
- * @template {keyof HTMLElementTagNameMap} K
- * @param {K} tag
- * @param {string} className
- * @param {string} [text]
- * @returns {HTMLElementTagNameMap[K]}
- */
-function el(tag, className, text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
 }

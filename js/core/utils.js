@@ -80,3 +80,19 @@ export function existingSpelling(value, existingValues) {
   const wanted = comparableName(trimmed);
   return existingValues.find((existing) => comparableName(existing) === wanted) ?? trimmed;
 }
+
+/**
+ * Turns a name into an id: accents are removed, letters become lowercase and every other
+ * character becomes a dash. "Red Pesto" becomes "red-pesto". Returns an empty string if
+ * nothing usable is left. The caller chooses the fallback id.
+ * @param {string} name
+ * @returns {string}
+ */
+export function slugify(name) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

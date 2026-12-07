@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "brew-bites-goulash",
+  "name": "Brew Bites Goulash",
+  "type": "main",
+  "servings": 50,
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "amount": 3750
+    },
+    {
+      "ingredientId": "plant-oil",
+      "amount": 0.25
+    },
+    {
+      "ingredientId": "tomato-paste",
+      "amount": 1000
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    },
+    {
+      "ingredientId": "marjoram",
+      "amount": 5
+    },
+    {
+      "ingredientId": "caraway",
+      "amount": 5
+    },
+    {
+      "ingredientId": "bell-pepper",
+      "amount": 3750
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "starch",
+      "amount": 100
+    },
+    {
+      "ingredientId": "paprika-powder-sweet",
+      "amount": 5
+    },
+    {
+      "ingredientId": "roast-sauce",
+      "amount": 500
+    },
+    {
+      "ingredientId": "brew-bites-chunks",
+      "amount": 5
+    }
+  ],
+  "steps": "Preparation:\nGently defrost the Brew Bites\nPeel and dice the onion\nCut the bell peppers into strips\n\nCooking:\nFry the onions and Brew Bites in plant oil and season\nAdd the tomato paste\nAdd the bell peppers, top up with roast sauce and cook until done\nSeason to taste if necessary\nThicken with starch if necessary"
+}

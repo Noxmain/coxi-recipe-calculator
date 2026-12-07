@@ -26,7 +26,7 @@ const soup = {
     { ingredientId: "potato", amount: 600 },
     { ingredientId: "onion", amount: 1 },
   ],
-  steps: ["Cook."],
+  steps: "Cook.",
 };
 
 /** Counts the table nodes of a definition, one per page of labels. */

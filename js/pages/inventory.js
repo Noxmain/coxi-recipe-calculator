@@ -2,17 +2,19 @@
 // Inventory page. Edits the amounts of all ingredients. Every change is saved in the
 // local storage of this browser, so the main page uses it. The JSON file is used to
 // share an inventory. New ingredients can be created in the section Uncategorized. They
-// are saved in this browser when the user presses "Save new ingredients".
+// are saved in this browser when the user presses "Save new ingredients". An ingredient
+// that already exists gets the amount added, if its unit is the same.
 import {
   UNCATEGORIZED_TITLE,
   createIngredientsFromDrafts,
   groupByCategory,
 } from "../core/ingredient-editing.js";
 import { DEFAULT_INVENTORY_NAME, buildInventoryFile, parseInventory } from "../core/inventory.js";
-import { compareText, indexById } from "../core/utils.js";
+import { compareText, indexById, slugify } from "../core/utils.js";
 import { loadAppData } from "../data.js";
 import { buildInventoryPdf } from "../pdf/documents.js";
 import { loadStoredInventory, saveLocalIngredient, saveStoredInventory } from "../storage.js";
+import { downloadJson, downloadPdf, el, showNotices } from "../ui/dom.js";
 import { fitInputWidth } from "../ui/fit-input.js";
 import { createIcon } from "../ui/icon.js";
 
@@ -23,7 +25,6 @@ import { createIcon } from "../ui/icon.js";
 const nameInput = /** @type {HTMLInputElement} */ (document.querySelector("#inventory-name"));
 const searchInput = /** @type {HTMLInputElement} */ (document.querySelector("#inventory-search"));
 const listBox = /** @type {HTMLElement} */ (document.querySelector("#inventory-list"));
-const noticesBox = /** @type {HTMLElement} */ (document.querySelector("#notices"));
 const exportJsonButton = /** @type {HTMLButtonElement} */ (document.querySelector("#export-json"));
 const exportPdfButton = /** @type {HTMLButtonElement} */ (document.querySelector("#export-pdf"));
 const fileInput = /** @type {HTMLInputElement} */ (document.querySelector("#inventory-file"));
@@ -127,16 +128,8 @@ function start(allIngredients) {
 
     listBox.replaceChildren(
       ...sections.map((section) => {
-        const heading = document.createElement("h3");
-        heading.textContent = section.title;
-
-        const list = document.createElement("ul");
-        list.className = "rows";
-        list.append(...section.ingredients.map(renderRow));
-
-        const block = document.createElement("section");
-        block.className = "planner-section";
-        block.append(heading, list);
+        const list = el("ul", "rows", ...section.ingredients.map(renderRow));
+        const block = el("section", "planner-section", el("h3", "", section.title), list);
 
         if (section.title === UNCATEGORIZED_TITLE) {
           list.append(...drafts.map(renderDraft));
@@ -156,30 +149,15 @@ function start(allIngredients) {
    * @returns {HTMLElement}
    */
   function draftButtons() {
-    const bar = document.createElement("div");
-    bar.className = "inventory-actions";
-
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.className = "button-link";
-    addButton.append(createIcon("plus"), " New ingredient");
-    addButton.addEventListener("click", addDraft);
-    bar.append(addButton);
+    const addButton = textButton("New ingredient", addDraft);
+    addButton.prepend(createIcon("plus"));
+    const bar = el("div", "inventory-actions", addButton);
 
     if (drafts.length > 0) {
-      const saveButton = document.createElement("button");
-      saveButton.type = "button";
-      saveButton.className = "button-link";
-      saveButton.textContent = "Save new ingredients";
-      saveButton.addEventListener("click", saveDrafts);
-
-      const discardButton = document.createElement("button");
-      discardButton.type = "button";
-      discardButton.className = "button-link";
-      discardButton.textContent = "Discard new ingredients";
-      discardButton.addEventListener("click", discardDrafts);
-
-      bar.append(saveButton, discardButton);
+      bar.append(
+        textButton("Save new ingredients", saveDrafts),
+        textButton("Discard new ingredients", discardDrafts),
+      );
     }
     return bar;
   }
@@ -193,19 +171,20 @@ function start(allIngredients) {
   }
 
   /**
-   * Creates the ingredients of the complete rows, stores their amounts and keeps the
-   * other rows with their warnings.
+   * Creates the new ingredients, adds the amounts to the stock and keeps the other rows
+   * with their warnings. Rows with the name and unit of an existing ingredient add their
+   * amount to it.
    */
   function saveDrafts() {
     const result = createIngredientsFromDrafts(drafts, ingredients);
-    for (const { ingredient, amount } of result.created) {
+    for (const ingredient of result.created) {
       saveLocalIngredient(ingredient);
       ingredientsById.set(ingredient.id, ingredient);
-      if (amount !== null) {
-        inventory[ingredient.id] = amount;
-      }
     }
-    ingredients = [...ingredients, ...result.created.map((item) => item.ingredient)];
+    for (const [id, amount] of Object.entries(result.amounts)) {
+      inventory[id] = (inventory[id] ?? 0) + amount;
+    }
+    ingredients = [...ingredients, ...result.created];
     drafts = result.remaining;
     draftWarnings = result.warnings;
 
@@ -221,18 +200,9 @@ function start(allIngredients) {
     renderList();
   }
 
-  /** @returns {HTMLUListElement} The warnings about the new-ingredient rows. */
+  /** @returns {HTMLElement} The warnings about the new-ingredient rows. */
   function draftWarningBox() {
-    const box = document.createElement("ul");
-    box.className = "notices";
-    box.append(
-      ...draftWarnings.map((message) => {
-        const item = document.createElement("li");
-        item.textContent = message;
-        return item;
-      }),
-    );
-    return box;
+    return el("ul", "notices", ...draftWarnings.map((message) => el("li", "", message)));
   }
 
   /**
@@ -242,9 +212,8 @@ function start(allIngredients) {
    * @returns {HTMLElement}
    */
   function renderDraft(draft) {
-    const name = document.createElement("input");
+    const name = el("input", "row-recipe draft-name");
     name.type = "text";
-    name.className = "row-recipe draft-name";
     name.placeholder = "Name";
     name.setAttribute("aria-label", "Name of the new ingredient");
     name.value = draft.name;
@@ -252,21 +221,13 @@ function start(allIngredients) {
       draft.name = name.value;
     });
 
-    const amount = document.createElement("input");
-    amount.type = "number";
-    amount.min = "0";
-    amount.step = "any";
-    amount.placeholder = "0";
-    amount.className = "row-portions-input";
-    amount.setAttribute("aria-label", "Amount of the new ingredient");
-    amount.value = draft.amount;
+    const amount = amountInput("Amount of the new ingredient", draft.amount);
     amount.addEventListener("input", () => {
       draft.amount = amount.value;
     });
 
-    const unit = document.createElement("input");
+    const unit = el("input", "row-recipe");
     unit.type = "text";
-    unit.className = "row-recipe";
     unit.placeholder = "Unit";
     unit.setAttribute("list", "unit-options");
     unit.setAttribute("aria-label", "Unit of the new ingredient");
@@ -275,10 +236,7 @@ function start(allIngredients) {
       draft.unit = unit.value;
     });
 
-    const item = document.createElement("li");
-    item.className = "row inventory-draft-row";
-    item.append(name, amount, unit);
-    return item;
+    return el("li", "row inventory-draft-row", name, amount, unit);
   }
 
   /**
@@ -286,34 +244,16 @@ function start(allIngredients) {
    * @returns {HTMLElement}
    */
   function renderRow(ingredient) {
-    const name = document.createElement("span");
-    name.className = "inventory-name";
-    name.textContent = ingredient.name;
-
-    const amount = document.createElement("input");
-    amount.type = "number";
-    amount.min = "0";
-    amount.step = "any";
-    amount.placeholder = "0";
-    amount.className = "row-portions-input";
-    amount.setAttribute("aria-label", `Amount of ${ingredient.name}`);
-    amount.value = Object.hasOwn(inventory, ingredient.id) ? String(inventory[ingredient.id]) : "";
+    const name = el("span", "inventory-name", ingredient.name);
+    const current = Object.hasOwn(inventory, ingredient.id) ? String(inventory[ingredient.id]) : "";
+    const amount = amountInput(`Amount of ${ingredient.name}`, current);
     amount.addEventListener("input", () => setAmount(ingredient.id, amount.value));
-
-    const unit = document.createElement("span");
-    unit.className = "inventory-unit muted";
-    unit.textContent = ingredient.unit;
-
-    const item = document.createElement("li");
-    item.className = "row inventory-row";
-    item.append(name, amount, unit);
-    return item;
+    const unit = el("span", "inventory-unit muted", ingredient.unit);
+    return el("li", "row inventory-row", name, amount, unit);
   }
 
   function exportJson() {
-    const file = buildInventoryFile(nameInput.value, inventory);
-    const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
-    downloadBlob(blob, fileName("json"));
+    downloadJson(buildInventoryFile(nameInput.value, inventory), fileName("json"));
   }
 
   function exportPdf() {
@@ -331,8 +271,7 @@ function start(allIngredients) {
       .filter((section) => section.items.length > 0);
 
     const name = nameInput.value.trim() || DEFAULT_INVENTORY_NAME;
-    const pdfMake = /** @type {any} */ (window).pdfMake;
-    pdfMake.createPdf(buildInventoryPdf(name, sections)).download(fileName("pdf"));
+    downloadPdf(buildInventoryPdf(name, sections), fileName("pdf"));
   }
 
   /** Loads an inventory file into the page and saves it in this browser. */
@@ -362,10 +301,7 @@ function start(allIngredients) {
    */
   function fileName(extension) {
     const name = nameInput.value.trim() || DEFAULT_INVENTORY_NAME;
-    const slug = name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+    const slug = slugify(name);
     return slug ? `inventory-${slug}.${extension}` : `inventory.${extension}`;
   }
 }
@@ -383,29 +319,31 @@ function withUncategorized(groups) {
 }
 
 /**
- * Replaces the notices at the top of the page with the given messages.
- * @param {string[]} messages
+ * A number input for an amount in the inventory.
+ * @param {string} label
+ * @param {string} value
+ * @returns {HTMLInputElement}
  */
-function showNotices(messages) {
-  noticesBox.replaceChildren(
-    ...messages.map((message) => {
-      const item = document.createElement("li");
-      item.textContent = message;
-      return item;
-    }),
-  );
+function amountInput(label, value) {
+  const input = el("input", "row-portions-input");
+  input.type = "number";
+  input.min = "0";
+  input.step = "any";
+  input.placeholder = "0";
+  input.setAttribute("aria-label", label);
+  input.value = value;
+  return input;
 }
 
 /**
- * Starts a download of a blob under the given file name.
- * @param {Blob} blob
- * @param {string} name
+ * A text button of the page, styled like the other text actions.
+ * @param {string} label
+ * @param {() => void} onClick
+ * @returns {HTMLButtonElement}
  */
-function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+function textButton(label, onClick) {
+  const button = el("button", "button-link", label);
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return button;
 }

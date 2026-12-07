@@ -3,5 +3,17 @@
   "kind": "inventory",
   "name": "Example inventory",
   "items": {
+    "apples": 2,
+    "cinnamon-powder": 10,
+    "dried-tomatos-in-oil": 100,
+    "garlic": 1,
+    "margarine": 0.25,
+    "onion": 500,
+    "plant-oil": 0.5,
+    "potatoes": 1000,
+    "sugar": 0.5,
+    "tomato-paste": 120,
+    "vanilla-sugar": 40,
+    "wheat-flour": 1
   }
 }

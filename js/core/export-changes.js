@@ -3,6 +3,7 @@
 // be added to a pull request. Pure functions, no DOM.
 import { buildIngredientsFile } from "./ingredient-editing.js";
 import { buildInventoryFile } from "./inventory.js";
+import { slugify } from "./utils.js";
 
 /** @typedef {import("./types.js").Ingredient} Ingredient */
 /** @typedef {import("./types.js").Inventory} Inventory */
@@ -51,9 +52,6 @@ export function buildChangeFiles({ localRecipes, localIngredients, ingredients, 
  * @returns {string} For example "inventory-pantry-may.json".
  */
 function inventoryFileName(name) {
-  const slug = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const slug = slugify(name);
   return slug ? `inventory-${slug}.json` : "inventory.json";
 }

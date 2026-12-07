@@ -59,7 +59,7 @@ test("a misspelled property in an ingredient is reported", () => {
 
 test("a recipe with an unknown ingredient is reported", () => {
   const errors = checkAfterChange((dir) =>
-    editJson(dir, "recipes/chili-sin-carne.json", (data) => {
+    editJson(dir, "recipes/pesto-rosso.json", (data) => {
       data.ingredients.push({ ingredientId: "leek", amount: 1 });
     }),
   );
@@ -69,7 +69,7 @@ test("a recipe with an unknown ingredient is reported", () => {
 test("a recipe missing in index.json is reported", () => {
   const errors = checkAfterChange((dir) =>
     editJson(dir, "recipes/index.json", (data) => {
-      data.recipes = data.recipes.filter((id) => id !== "pancakes");
+      data.recipes = data.recipes.filter((id) => id !== "pesto-rosso");
     }),
   );
   assert.ok(errors.some((error) => /missing in index.json/.test(error)), errors.join("\n"));

@@ -46,12 +46,5 @@
       "amount": 0.24
     }
   ],
-  "steps": [
-    "Start early: boil water",
-    "Cook pasta",
-    "Let minced soy soak in vegetable broth",
-    "Cut vegetables",
-    "Fry onions, add drained minced soy, add carrots",
-    "Add garlic, passata, soy sauce, and herbs"
-  ]
+  "steps": "Start early: boil water\n\nCook pasta\n\nLet minced soy soak in vegetable broth\n\nCut vegetables\n\nFry onions, add drained minced soy, add carrots\n\nAdd garlic, passata, soy sauce, and herbs"
 }

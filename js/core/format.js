@@ -17,7 +17,9 @@ function createSpacedNumberFormat(options) {
       .join("");
 }
 
-const amountFormat = createSpacedNumberFormat({ maximumFractionDigits: 2 });
+// Amounts are shown with up to four decimals. Trailing zeros are left out.
+const amountFormat = createSpacedNumberFormat({ maximumFractionDigits: 4 });
+// Money keeps two decimals, the usual form for euro amounts.
 const moneyFormat = createSpacedNumberFormat({ style: "currency", currency: "EUR" });
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   weekday: "long",

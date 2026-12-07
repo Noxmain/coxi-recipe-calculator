@@ -39,7 +39,5 @@
       "amount": 12
     }
   ],
-  "steps": [
-    "Mince and mix"
-  ]
+  "steps": "Mince and mix"
 }

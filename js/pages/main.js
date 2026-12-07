@@ -8,7 +8,7 @@
 import { isWholeNumberAtLeastOne, resolvePlan } from "../core/planner.js";
 import { calculateNeededAmounts, sumAmountsByType } from "../core/recipes.js";
 import { buildShoppingItems, groupByShop, summarizePrices } from "../core/shopping.js";
-import { indexById } from "../core/utils.js";
+import { indexById, slugify } from "../core/utils.js";
 import { loadAppData } from "../data.js";
 import {
   buildLabelsPdf,
@@ -17,6 +17,7 @@ import {
   buildSortingPdf,
 } from "../pdf/documents.js";
 import { readSavedPlan, savePlan } from "../storage.js";
+import { downloadPdf, showNotices } from "../ui/dom.js";
 import { fitInputWidth } from "../ui/fit-input.js";
 import { initInventoryImport } from "../ui/inventory-import.js";
 import { initPlanner } from "../ui/planner.js";
@@ -30,7 +31,6 @@ import { initShare } from "../ui/share.js";
 const calculateButton = /** @type {HTMLButtonElement} */ (document.querySelector("#calculate"));
 const eventNameInput = /** @type {HTMLInputElement} */ (document.querySelector("#event-name"));
 const peopleInput = /** @type {HTMLInputElement} */ (document.querySelector("#people"));
-const noticesBox = /** @type {HTMLElement} */ (document.querySelector("#notices"));
 const resultsBox = /** @type {HTMLElement} */ (document.querySelector("#results"));
 
 /**
@@ -57,19 +57,12 @@ async function main() {
 
 /** Shows all notices in the order: loading, plan, inventory, calculation. */
 function renderNotices() {
-  const messages = [
+  showNotices([
     ...notices.loading,
     ...notices.plan,
     ...notices.inventory,
     ...notices.calculation,
-  ];
-  noticesBox.replaceChildren(
-    ...messages.map((message) => {
-      const item = document.createElement("li");
-      item.textContent = message;
-      return item;
-    }),
-  );
+  ]);
 }
 
 /**
@@ -268,26 +261,12 @@ function readPlanFromText(text) {
 }
 
 /**
- * Creates a PDF from a pdfmake definition and starts the download.
- * pdfMake is loaded as a classic script in index.html.
- * @param {Record<string, any>} definition
- * @param {string} name
- */
-function downloadPdf(definition, name) {
-  const pdfMake = /** @type {any} */ (window).pdfMake;
-  pdfMake.createPdf(definition).download(name);
-}
-
-/**
  * Builds a file name such as "shopping-list-nebu-2027.pdf".
  * @param {string} base
  * @param {string} eventName
  * @returns {string}
  */
 function fileName(base, eventName) {
-  const slug = eventName
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const slug = slugify(eventName);
   return slug ? `${base}-${slug}.pdf` : `${base}.pdf`;
 }

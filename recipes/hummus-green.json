@@ -43,11 +43,5 @@
       "amount": 7
     }
   ],
-  "steps": [
-    "Mix oil, tahini, garlic, and additions",
-    "Add chickpeas and herbs",
-    "Blend everything",
-    "Add lemon juice and spices for consistency",
-    "Tips:\n- If you have a meat grinder the texture of the hummus will be improved"
-  ]
+  "steps": "Mix oil, tahini, garlic, and additions\n\nAdd chickpeas and herbs\n\nBlend everything\n\nAdd lemon juice and spices for consistency\n\nTips:\n- If you have a meat grinder the texture of the hummus will be improved"
 }

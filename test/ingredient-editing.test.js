@@ -82,13 +82,14 @@ test("complete new rows become ingredients, empty rows are dropped silently", ()
   assert.deepEqual(result.warnings, []);
   assert.deepEqual(result.remaining, []);
   assert.deepEqual(
-    result.created.map((item) => ({ id: item.ingredient.id, unit: item.ingredient.unit, amount: item.amount })),
+    result.created.map((ingredient) => ({ id: ingredient.id, unit: ingredient.unit })),
     [
-      { id: "fresh-basil", unit: "g", amount: 20 },
-      { id: "sea-salt", unit: "g", amount: null },
+      { id: "fresh-basil", unit: "g" },
+      { id: "sea-salt", unit: "g" },
     ],
   );
-  assert.equal(result.created[0].ingredient.category, undefined);
+  assert.deepEqual(result.amounts, { "fresh-basil": 20 });
+  assert.equal(result.created[0].category, undefined);
 });
 
 test("a row without name or unit stays with a warning", () => {
@@ -99,18 +100,46 @@ test("a row without name or unit stays with a warning", () => {
   assert.equal(result.warnings.length, 1);
 });
 
-test("an existing name is refused, also when it appears twice in one batch", () => {
+test("a new row with the name of an existing ingredient adds its amount when the unit is the same", () => {
+  const result = createIngredientsFromDrafts([{ name: " garlic ", unit: "clove", amount: "2" }], [garlic]);
+  assert.deepEqual(result.created, []);
+  assert.deepEqual(result.amounts, { garlic: 2 });
+  assert.deepEqual(result.remaining, []);
+  assert.deepEqual(result.warnings, []);
+});
+
+test("a new row with the name of an existing ingredient and another unit stays with a warning", () => {
+  const draft = { name: "garlic", unit: "g", amount: "2" };
+  const result = createIngredientsFromDrafts([draft], [garlic]);
+  assert.deepEqual(result.amounts, {});
+  assert.deepEqual(result.remaining, [draft]);
+  assert.match(result.warnings[0], /already exists in the unit "clove"/);
+});
+
+test("rows with the same name in one batch are created once and their amounts are added", () => {
   const result = createIngredientsFromDrafts(
     [
-      { name: "garlic", unit: "clove", amount: "" },
+      { name: "Basil", unit: "g", amount: "20" },
+      { name: "basil", unit: "g", amount: "5" },
       { name: "Basil", unit: "g", amount: "" },
-      { name: "basil", unit: "g", amount: "" },
     ],
     [garlic],
   );
-  assert.deepEqual(result.created.map((item) => item.ingredient.name), ["Basil"]);
-  assert.equal(result.remaining.length, 2);
-  assert.equal(result.warnings.length, 2);
+  assert.deepEqual(result.created.map((ingredient) => ingredient.id), ["basil"]);
+  assert.deepEqual(result.amounts, { basil: 25 });
+  assert.deepEqual(result.remaining, []);
+  assert.deepEqual(result.warnings, []);
+});
+
+test("a row with the same name as a batch ingredient but another unit stays with a warning", () => {
+  const draft = { name: "basil", unit: "bunch", amount: "1" };
+  const result = createIngredientsFromDrafts(
+    [{ name: "Basil", unit: "g", amount: "20" }, draft],
+    [garlic],
+  );
+  assert.deepEqual(result.amounts, { basil: 20 });
+  assert.deepEqual(result.remaining, [draft]);
+  assert.equal(result.warnings.length, 1);
 });
 
 test("an invalid amount keeps the row with a warning", () => {
@@ -129,7 +158,7 @@ test("converting a recipe multiplies only the amounts of that ingredient", () =>
       { ingredientId: "garlic", amount: 2 },
       { ingredientId: "onion", amount: 1 },
     ],
-    steps: ["Cook."],
+    steps: "Cook.",
   };
   const converted = convertRecipeAmounts(recipe, "garlic", 3);
   assert.deepEqual(converted.ingredients, [
