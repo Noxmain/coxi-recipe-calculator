@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "glass-noodle-salad",
+  "name": "Glass noodle salad",
+  "type": "spread",
+  "servings": 4,
+  "ingredients": [
+    {
+      "ingredientId": "glass-noodles",
+      "amount": 0.2
+    },
+    {
+      "ingredientId": "chestnut-mushrooms",
+      "amount": 250
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 100
+    },
+    {
+      "ingredientId": "garlic",
+      "amount": 0.3
+    },
+    {
+      "ingredientId": "carrots",
+      "amount": 100
+    },
+    {
+      "ingredientId": "bell-pepper",
+      "amount": 200
+    },
+    {
+      "ingredientId": "zucchini",
+      "amount": 200
+    },
+    {
+      "ingredientId": "spring-onion",
+      "amount": 30
+    },
+    {
+      "ingredientId": "spinach-fresh",
+      "amount": 150
+    },
+    {
+      "ingredientId": "plant-oil",
+      "amount": 0.04
+    },
+    {
+      "ingredientId": "soy-sauce",
+      "amount": 0.06
+    },
+    {
+      "ingredientId": "sugarcane-syrup",
+      "amount": 0.015
+    },
+    {
+      "ingredientId": "sesame-oil",
+      "amount": 0.015
+    },
+    {
+      "ingredientId": "sesame-seeds",
+      "amount": 15
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 5
+    }
+  ],
+  "steps": "1. Bring the water to the boil\n2. Cut the onion and the chestnut mushrooms into pieces\n3. Fry onion and chestnut mushrooms in plant oil, add the spinach and the garlic a bit later\n4. Cut the other vegetables into strips\n5. Cook the glass noodles\n6. Mix soy sauce, sugarcane syrup, sesame oil, and lemon juice\n7. Drain the glass noodles and cut them into pieces 5 to 10 cm long, drizzle the mixed sauce over them\n8. Mix the glass noodles and the (fried and unfried) veggies, top with sesame seeds"
+}

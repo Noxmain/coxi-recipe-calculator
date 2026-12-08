@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "tzatziki",
+  "name": "Tzatziki",
+  "type": "spread",
+  "servings": 4,
+  "ingredients": [
+    {
+      "ingredientId": "cucumber",
+      "amount": 400
+    },
+    {
+      "ingredientId": "soy-yoghurt",
+      "amount": 400
+    },
+    {
+      "ingredientId": "garlic",
+      "amount": 0.3
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 15
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 15
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    }
+  ],
+  "steps": "1. Grate the unpeeled cucumber, add a good amount of salt and set aside for 10 minutes\n2. Squeeze the cucumber pulp through a kitchen towel over a bowl\n3. Mix everything, season to taste with salt and pepper\n\nTips\n- Tastes better after a night in the fridge"
+}

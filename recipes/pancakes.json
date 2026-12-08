@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "pancakes",
+  "name": "Pancakes",
+  "type": "other",
+  "servings": 32,
+  "ingredients": [
+    {
+      "ingredientId": "wheat-flour",
+      "amount": 1.6
+    },
+    {
+      "ingredientId": "oat-milk",
+      "amount": 1.8
+    },
+    {
+      "ingredientId": "apple-juice",
+      "amount": 600
+    },
+    {
+      "ingredientId": "sugar",
+      "amount": 0.36
+    },
+    {
+      "ingredientId": "plant-oil",
+      "amount": 0.2
+    },
+    {
+      "ingredientId": "baking-powder",
+      "amount": 60
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 10
+    },
+    {
+      "ingredientId": "cinnamon-powder",
+      "amount": 30
+    },
+    {
+      "ingredientId": "water",
+      "amount": 200
+    }
+  ],
+  "steps": "1. Mix all the ingredients for the dough\n2. Fry pancakes in the plant oil"
+}

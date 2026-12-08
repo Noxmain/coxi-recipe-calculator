@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "pasta-salad",
+  "name": "Pasta salad",
+  "type": "spread",
+  "servings": 24,
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "amount": 1
+    },
+    {
+      "ingredientId": "red-onion",
+      "amount": 240
+    },
+    {
+      "ingredientId": "bell-pepper",
+      "amount": 800
+    },
+    {
+      "ingredientId": "pickled-cucumbers",
+      "amount": 600
+    },
+    {
+      "ingredientId": "tofu",
+      "amount": 700
+    },
+    {
+      "ingredientId": "peas",
+      "amount": 600
+    },
+    {
+      "ingredientId": "sweetcorn",
+      "amount": 600
+    },
+    {
+      "ingredientId": "basil-fresh",
+      "amount": 200
+    },
+    {
+      "ingredientId": "parsley-fresh",
+      "amount": 200
+    },
+    {
+      "ingredientId": "mayonnaise",
+      "amount": 800
+    },
+    {
+      "ingredientId": "mustard",
+      "amount": 40
+    },
+    {
+      "ingredientId": "pickled-cucumbers-water-byproduct",
+      "amount": 160
+    },
+    {
+      "ingredientId": "tomatoes",
+      "amount": 800
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 40
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    }
+  ],
+  "steps": "Preparation:\n1. Bring the water to the boil\n2. Cut the vegetables and tofu into small cubes\n3. Cook the pasta and drain it\n\nCooking:\n4. Mix pasta, vegetables, peas, sweetcorn, tofu, vegan mayonnaise, mustard, and pickled cucumbers water\n5. Season to taste with salt, pepper, and fresh herbs\n\nTips:\n- You can replace the pickled cucumbers with normal cucumbers"
+}

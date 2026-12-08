@@ -355,7 +355,7 @@
     },
     {
       "id": "soy-sauce",
-      "name": "Soy sauce",
+      "name": "Soy sauce (tamari)",
       "unit": "ml",
       "category": "Oils and sauces",
       "packageSize": 250,
@@ -622,6 +622,119 @@
       "id": "aqua-faba-byproduct",
       "name": "Aqua faba (byproduct)",
       "unit": "ml"
+    },
+    {
+      "id": "red-onion",
+      "name": "Red onion",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "pickled-cucumbers",
+      "name": "Pickled cucumbers",
+      "unit": "g",
+      "category": "Tins and jars",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "peas",
+      "name": "Peas",
+      "unit": "g",
+      "category": "Chilled goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "sweetcorn",
+      "name": "Sweetcorn",
+      "unit": "g",
+      "category": "Tins and jars",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Vegan mayonnaise",
+      "unit": "g",
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "unit": "g",
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "pickled-cucumbers-water-byproduct",
+      "name": "Pickled cucumbers water (byproduct)",
+      "unit": "g"
+    },
+    {
+      "id": "tomatoes",
+      "name": "Tomatoes",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "glass-noodles",
+      "name": "Glass noodles",
+      "unit": "kg",
+      "category": "Dry goods"
+    },
+    {
+      "id": "chestnut-mushrooms",
+      "name": "Chestnut mushrooms",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "spinach-fresh",
+      "name": "Spinach (fresh)",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "sesame-oil",
+      "name": "Sesame oil",
+      "unit": "ml",
+      "category": "Oils and sauces"
+    },
+    {
+      "id": "bulgur",
+      "name": "Bulgur",
+      "unit": "g",
+      "category": "Dry goods"
+    },
+    {
+      "id": "mint-fresh",
+      "name": "Mint (fresh)",
+      "unit": "g",
+      "category": "Fruit and vegetables"
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "soy-yoghurt",
+      "name": "Soy yoghurt",
+      "unit": "g",
+      "category": "Chilled goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "apple-juice",
+      "name": "Apple juice",
+      "unit": "ml",
+      "category": "Drinks",
+      "whereToBuy": "Supermarket"
     }
   ]
 }

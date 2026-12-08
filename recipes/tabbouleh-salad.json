@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tabbouleh-salad",
+  "name": "Tabbouleh salad",
+  "type": "spread",
+  "servings": 4,
+  "ingredients": [
+    {
+      "ingredientId": "bulgur",
+      "amount": 100
+    },
+    {
+      "ingredientId": "parsley-fresh",
+      "amount": 50
+    },
+    {
+      "ingredientId": "mint-fresh",
+      "amount": 30
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 50
+    },
+    {
+      "ingredientId": "cucumber",
+      "amount": 150
+    },
+    {
+      "ingredientId": "tomatoes",
+      "amount": 200
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 50
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 50
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    }
+  ],
+  "steps": "1. Let the bulgur soak according to package description\n2. Cut the vegetables and the herbs\n3. Mix everything, season to taste with salt and pepper"
+}
