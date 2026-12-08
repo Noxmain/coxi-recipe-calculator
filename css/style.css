@@ -47,7 +47,8 @@ body {
 }
 
 /* Keyboard focus for buttons. Inputs show focus through their background. */
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--color-alert);
   outline-offset: 2px;
 }
@@ -80,14 +81,6 @@ input[type="number"]::-webkit-outer-spin-button {
   padding: 2.5rem 1.25rem 4rem;
 }
 
-/* Small grey heading above the main heading of a page. */
-.app-name {
-  margin: 0 0 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  opacity: 0.6;
-}
-
 .muted {
   opacity: 0.7;
 }
@@ -106,6 +99,45 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: none;
   width: 1.1rem;
   height: 1.1rem;
+}
+
+/* ---------- Site header ---------- */
+/* The title of the app and the links to the subpages. Quiet by design: most people only
+   need the main page, so the links look like text until someone looks for them. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.site-title,
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.6;
+  border-radius: var(--radius);
+}
+
+/* The title starts at the left edge of the text column. Its padding is moved outside,
+   so the hover background still extends past the edge. */
+.site-title {
+  margin-left: -0.6rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 /* ---------- Text buttons ---------- */
@@ -231,8 +263,16 @@ input[type="number"]::-webkit-outer-spin-button {
 .download-button:hover,
 .share-button:hover,
 .share-close-button:hover,
-.share-option:hover {
+.share-option:hover,
+.site-title:hover,
+.site-nav-link:hover {
   background: var(--color-hover);
+}
+
+/* The header links become fully visible on hover, so they are easy to find. */
+.site-title:hover,
+.site-nav-link:hover {
+  opacity: 1;
 }
 
 /* ---------- Notices ---------- */
@@ -312,5 +352,14 @@ input[type="number"]::-webkit-outer-spin-button {
 @media (max-width: 36rem) {
   .page {
     padding: 1.5rem 1rem 3rem;
+  }
+
+  /* The header links keep their icons. The text is available as a tooltip and to screen readers. */
+  .site-nav-link span {
+    display: none;
+  }
+
+  .site-nav-link {
+    padding: 0.4rem;
   }
 }

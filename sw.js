@@ -59,6 +59,7 @@ const SHELL_FILES = [
   "js/ui/reset-data.js",
   "js/ui/results.js",
   "js/ui/share.js",
+  "js/ui/unit-dialog.js",
   "vendor/pdfmake/pdfmake.min.js",
   "vendor/pdfmake/vfs_fonts.js",
   "vendor/qrcode-generator/qrcode.js",

@@ -1,8 +1,9 @@
 // @ts-check
-// Form for one ingredient and the unit conversion dialog that the import uses.
-// The rules are in js/core/ingredient-editing.js. A changed unit is converted with the
-// factor "amount in the new unit / amount in the old unit", e.g. 1 clove = 3 g gives 3.
-// The page applies the factor to recipes, package sizes and the stored inventory.
+// Editor of one ingredient. It opens below the line of the ingredient in the list, or below the
+// search field for a new ingredient. The form shows and reads the data. The rules are in
+// js/core/ingredient-editing.js. A changed unit asks for the conversion factor inside the form.
+// Saving hands the checked ingredient and the factor to the page, which stores it and converts
+// the recipes and the stored inventory.
 import {
   buildIngredientRecord,
   createIngredientId,
@@ -11,48 +12,210 @@ import {
 } from "../core/ingredient-editing.js";
 import { compareText, existingSpelling } from "../core/utils.js";
 import { el } from "./dom.js";
+import { unitChangeText } from "./unit-dialog.js";
 
 /** @typedef {import("../core/types.js").Ingredient} Ingredient */
 /** @typedef {import("../core/ingredient-editing.js").IngredientDraft} IngredientDraft */
 
 /**
- * @typedef {Object} UnitChange
- * @property {string} name
- * @property {string} oldUnit
- * @property {string} newUnit
- * @property {string[]} usingNames Names of the recipes that use the ingredient.
- */
-
-/**
  * @typedef {Object} EditorOptions
- * @property {(result: { ingredient: Ingredient, factor: number | null }) => void} onSave
- * @property {(id: string) => void} onDiscard Asks the page to discard or delete the ingredient.
- * @property {() => void} onBack
+ * @property {(ingredient: Ingredient, factor: number | null) => void} onSave Receives the checked
+ *   ingredient and the factor of a unit change, or null. The page stores both.
+ * @property {(id: string) => void} onDiscard Asks the page to discard or delete the saved version.
  */
 
 /**
  * @typedef {Object} OpenOptions
  * @property {Ingredient | null} ingredient Null for a new ingredient.
- * @property {Ingredient[]} allIngredients Source of the suggestions, of the names that must not be used twice and of the ids a new ingredient must not use.
- * @property {string[]} usingRecipeNames Names of the recipes that use this ingredient.
- * @property {string | null} discardLabel Text of the discard button, or null to hide it.
+ * @property {Ingredient[]} ingredients All ingredients that exist now.
+ * @property {string[]} usingRecipeNames Names of the recipes that use the ingredient.
+ * @property {string | null} discardLabel Tooltip and label of the discard button, or null to hide it.
  */
 
 /**
- * Text under a unit conversion. With factor 1 the amounts stay the same.
- * @param {number} factor
- * @param {string[]} recipeNames
- * @returns {string}
+ * @typedef {Object} CheckedIngredient
+ * @property {Ingredient} ingredient
+ * @property {number | null} factor
  */
-export function unitChangeText(factor, recipeNames) {
-  if (factor === 1) {
-    return "The unit changes, the amounts stay the same.";
+
+/**
+ * Connects the ingredient editor in ingredients/index.html.
+ * @param {EditorOptions} options
+ * @returns {{
+ *   open: (options: OpenOptions) => void,
+ *   showErrors: (messages: string[]) => void,
+ *   markSaved: () => void,
+ *   hasUnsavedChanges: () => boolean
+ * }}
+ */
+export function createIngredientEditor({ onSave, onDiscard }) {
+  const nameInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-name"));
+  const unitInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-unit"));
+  const categoryInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-category"));
+  const sizeInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-package-size"));
+  const priceInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-package-price"));
+  const shopInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-shop"));
+  const unitChange = /** @type {HTMLElement} */ (document.querySelector("#unit-change"));
+  const oldUnitText = /** @type {HTMLElement} */ (document.querySelector("#unit-old"));
+  const newUnitText = /** @type {HTMLElement} */ (document.querySelector("#unit-new"));
+  const oldAmountInput = /** @type {HTMLInputElement} */ (document.querySelector("#unit-old-amount"));
+  const newAmountInput = /** @type {HTMLInputElement} */ (document.querySelector("#unit-new-amount"));
+  const affectedText = /** @type {HTMLElement} */ (document.querySelector("#unit-affected"));
+  const errorsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-errors"));
+  const saveButton = /** @type {HTMLButtonElement} */ (document.querySelector("#save-ingredient"));
+  const discardButton = /** @type {HTMLButtonElement} */ (document.querySelector("#discard-ingredient"));
+
+  /** The ingredient as it is saved now. Null for a new ingredient. */
+  let stored = /** @type {Ingredient | null} */ (null);
+  /** All ingredients that exist now. */
+  let known = /** @type {Ingredient[]} */ ([]);
+  /** @type {string[]} */
+  let usingNames = [];
+  /** The form content when the ingredient was opened or saved. */
+  let savedState = "";
+
+  saveButton.addEventListener("click", save);
+  discardButton.addEventListener("click", () => {
+    if (stored !== null) onDiscard(stored.id);
+  });
+  unitInput.addEventListener("input", updateUnitChange);
+  oldAmountInput.addEventListener("input", updateUnitChange);
+  newAmountInput.addEventListener("input", updateUnitChange);
+
+  /**
+   * Fills the form with the given ingredient, or with an empty form for a new one.
+   * @param {OpenOptions} options
+   */
+  function open({ ingredient, ingredients, usingRecipeNames, discardLabel }) {
+    stored = ingredient;
+    known = [...ingredients];
+    usingNames = usingRecipeNames;
+
+    nameInput.value = ingredient?.name ?? "";
+    unitInput.value = ingredient?.unit ?? "";
+    categoryInput.value = ingredient?.category ?? "";
+    sizeInput.value = ingredient?.packageSize === undefined ? "" : String(ingredient.packageSize);
+    priceInput.value = ingredient?.packagePrice === undefined ? "" : String(ingredient.packagePrice);
+    shopInput.value = ingredient?.whereToBuy ?? "";
+    oldAmountInput.value = "1";
+    newAmountInput.value = "1";
+
+    fillSuggestions();
+    // The discard button is an icon only. Its label is kept in the tooltip and for screen readers.
+    discardButton.hidden = discardLabel === null;
+    discardButton.title = discardLabel ?? "";
+    discardButton.setAttribute("aria-label", discardLabel ?? "");
+    showErrors([]);
+    updateUnitChange();
+    markSaved();
   }
-  const recipes =
-    recipeNames.length === 0
-      ? "No recipe uses this ingredient."
-      : `This also changes the amounts in ${recipeNames.length} recipe(s): ${recipeNames.join(", ")}.`;
-  return `${recipes} Inventory amounts change too.`;
+
+  /** Remembers the current form content as saved. */
+  function markSaved() {
+    savedState = snapshot();
+  }
+
+  /** @returns {string} The visible form content as text. Equal texts mean nothing was changed. */
+  function snapshot() {
+    return JSON.stringify([
+      nameInput.value,
+      unitInput.value,
+      categoryInput.value,
+      sizeInput.value,
+      priceInput.value,
+      shopInput.value,
+    ]);
+  }
+
+  /** Fills the suggestions of the fields with the saved values. */
+  function fillSuggestions() {
+    fillList("unit-options", known.map((item) => item.unit));
+    fillList("category-options", known.flatMap((item) => (item.category ? [item.category] : [])));
+    fillList("shop-options", known.flatMap((item) => (item.whereToBuy ? [item.whereToBuy] : [])));
+  }
+
+  /** @returns {boolean} True when an existing ingredient gets another unit. */
+  function unitChanged() {
+    const unit = unitInput.value.trim();
+    return stored !== null && unit !== "" && unit !== stored.unit;
+  }
+
+  /** Shows the conversion panel as soon as the unit differs from the saved unit. */
+  function updateUnitChange() {
+    const changed = unitChanged();
+    unitChange.hidden = !changed;
+    if (!changed || stored === null) return;
+
+    oldUnitText.textContent = stored.unit;
+    newUnitText.textContent = unitInput.value.trim();
+    const factor = factorFrom(oldAmountInput, newAmountInput);
+    affectedText.textContent =
+      factor === null ? "Both amounts must be greater than 0." : unitChangeText(factor, usingNames);
+  }
+
+  /**
+   * Checks the form and builds the ingredient. Shows the problems and returns null if something
+   * is wrong. The package size is converted with the unit only if it was not changed here.
+   * @returns {CheckedIngredient | null}
+   */
+  function check() {
+    const name = nameInput.value.trim();
+    const categories = known.flatMap((item) => (item.category ? [item.category] : []));
+    const shops = known.flatMap((item) => (item.whereToBuy ? [item.whereToBuy] : []));
+
+    /** @type {IngredientDraft} */
+    const draft = {
+      id: stored ? stored.id : createIngredientId(name, new Set(known.map((item) => item.id))),
+      name,
+      unit: unitInput.value.trim(),
+      // A category or shop that differs only in case or spaces from an existing one
+      // takes the spelling that is already in use.
+      category: existingSpelling(categoryInput.value, categories),
+      packageSize: optionalNumber(sizeInput),
+      packagePrice: optionalNumber(priceInput),
+      whereToBuy: existingSpelling(shopInput.value, shops),
+    };
+    const errors = validateIngredientDraft(draft, null, known);
+
+    /** @type {number | null} */
+    let factor = null;
+    if (unitChanged()) {
+      factor = factorFrom(oldAmountInput, newAmountInput);
+      if (factor === null) {
+        errors.push("Both amounts of the unit change must be greater than 0.");
+      }
+    }
+    if (
+      factor !== null &&
+      stored !== null &&
+      draft.packageSize !== undefined &&
+      draft.packageSize === stored.packageSize
+    ) {
+      draft.packageSize = roundAmount(draft.packageSize * factor);
+    }
+
+    showErrors(errors);
+    if (errors.length > 0) return null;
+    return { ingredient: buildIngredientRecord(draft), factor };
+  }
+
+  /** Checks the form and hands the ingredient to the page. */
+  function save() {
+    const result = check();
+    if (result) onSave(result.ingredient, result.factor);
+  }
+
+  /** @param {string[]} messages */
+  function showErrors(messages) {
+    errorsBox.replaceChildren(...messages.map((message) => el("li", "", message)));
+  }
+
+  return {
+    open,
+    showErrors,
+    markSaved,
+    hasUnsavedChanges: () => snapshot() !== savedState,
+  };
 }
 
 /**
@@ -69,239 +232,19 @@ function factorFrom(oldInput, newInput) {
 }
 
 /**
- * Connects the ingredient form in ingredients/index.html.
- * @param {EditorOptions} options
- * @returns {{ open: (options: OpenOptions) => void, showErrors: (messages: string[]) => void }}
+ * Fills a datalist with the sorted, distinct values.
+ * @param {string} id Id of the datalist.
+ * @param {string[]} values
  */
-export function createIngredientEditor({ onSave, onDiscard, onBack }) {
-  const nameInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-name"));
-  const unitInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-unit"));
-  const categoryInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-category"));
-  const sizeInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-package-size"));
-  const priceInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-package-price"));
-  const shopInput = /** @type {HTMLInputElement} */ (document.querySelector("#ingredient-shop"));
-  const unitChange = /** @type {HTMLElement} */ (document.querySelector("#unit-change"));
-  const oldUnitText = /** @type {HTMLElement} */ (document.querySelector("#unit-old"));
-  const newUnitText = /** @type {HTMLElement} */ (document.querySelector("#unit-new"));
-  const oldAmountInput = /** @type {HTMLInputElement} */ (document.querySelector("#unit-old-amount"));
-  const newAmountInput = /** @type {HTMLInputElement} */ (document.querySelector("#unit-new-amount"));
-  const affectedText = /** @type {HTMLElement} */ (document.querySelector("#unit-affected"));
-  const errorsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-errors"));
-  const discardButton = /** @type {HTMLButtonElement} */ (document.querySelector("#discard-ingredient"));
-  const discardText = /** @type {HTMLElement} */ (document.querySelector("#discard-label"));
-
-  /** Id of the ingredient. Null for a new ingredient until it is saved. */
-  let currentId = /** @type {string | null} */ (null);
-  /** Unit of the ingredient as it is saved now. Null for a new ingredient. */
-  let baseUnit = /** @type {string | null} */ (null);
-  /** Ids a new ingredient must not use. Null when an existing ingredient is edited. */
-  let takenIds = /** @type {Set<string> | null} */ (null);
-  /** All ingredients that exist now. Their names, categories and shops are reused when they match. */
-  let knownIngredients = /** @type {Ingredient[]} */ ([]);
-  /** @type {string[]} */
-  let usingNames = [];
-
-  document.querySelector("#editor-back")?.addEventListener("click", () => onBack());
-  document.querySelector("#save-ingredient")?.addEventListener("click", save);
-  unitInput.addEventListener("input", updateUnitChange);
-  oldAmountInput.addEventListener("input", updateUnitChange);
-  newAmountInput.addEventListener("input", updateUnitChange);
-  discardButton.addEventListener("click", () => {
-    if (currentId !== null) onDiscard(currentId);
-  });
-
-  /**
-   * Shows the form with the given ingredient, or an empty form for a new one.
-   * @param {OpenOptions} options
-   */
-  function open({ ingredient, allIngredients, usingRecipeNames, discardLabel }) {
-    currentId = ingredient ? ingredient.id : null;
-    baseUnit = ingredient ? ingredient.unit : null;
-    takenIds = ingredient ? null : new Set(allIngredients.map((item) => item.id));
-    knownIngredients = allIngredients;
-    usingNames = usingRecipeNames;
-
-    nameInput.value = ingredient ? ingredient.name : "";
-    unitInput.value = ingredient ? ingredient.unit : "";
-    categoryInput.value = ingredient?.category ?? "";
-    sizeInput.value = ingredient?.packageSize === undefined ? "" : String(ingredient.packageSize);
-    priceInput.value = ingredient?.packagePrice === undefined ? "" : String(ingredient.packagePrice);
-    shopInput.value = ingredient?.whereToBuy ?? "";
-    oldAmountInput.value = "1";
-    newAmountInput.value = "1";
-    fillSuggestions(allIngredients);
-    updateUnitChange();
-
-    discardButton.hidden = discardLabel === null;
-    // Only the text changes, so the trash icon in front of it stays.
-    discardText.textContent = discardLabel ?? "";
-    showErrors([]);
-  }
-
-  /** @param {Ingredient[]} all */
-  function fillSuggestions(all) {
-    fillList("#unit-options", all.map((item) => item.unit));
-    fillList("#category-options", all.flatMap((item) => (item.category ? [item.category] : [])));
-    fillList("#shop-options", all.flatMap((item) => (item.whereToBuy ? [item.whereToBuy] : [])));
-  }
-
-  /**
-   * @param {string} selector
-   * @param {string[]} values
-   */
-  function fillList(selector, values) {
-    const list = /** @type {HTMLDataListElement} */ (document.querySelector(selector));
-    list.replaceChildren(
-      ...[...new Set(values)].sort(compareText).map((value) => {
-        const option = document.createElement("option");
-        option.value = value;
-        return option;
-      }),
-    );
-  }
-
-  /** @returns {boolean} True when an existing ingredient gets another unit. */
-  function unitChanged() {
-    const unit = unitInput.value.trim();
-    return baseUnit !== null && unit !== "" && unit !== baseUnit;
-  }
-
-  /** Shows the conversion panel as soon as the unit differs from the saved unit. */
-  function updateUnitChange() {
-    const changed = unitChanged();
-    unitChange.hidden = !changed;
-    if (!changed) return;
-
-    oldUnitText.textContent = baseUnit ?? "";
-    newUnitText.textContent = unitInput.value.trim();
-    const factor = factorFrom(oldAmountInput, newAmountInput);
-    affectedText.textContent =
-      factor === null ? "Both amounts must be greater than 0." : unitChangeText(factor, usingNames);
-  }
-
-  function save() {
-    const name = nameInput.value.trim();
-    const categories = knownIngredients.flatMap((item) => (item.category ? [item.category] : []));
-    const shops = knownIngredients.flatMap((item) => (item.whereToBuy ? [item.whereToBuy] : []));
-
-    /** @type {IngredientDraft} */
-    const draft = {
-      id: currentId ?? createIngredientId(name, takenIds ?? new Set()),
-      name,
-      unit: unitInput.value.trim(),
-      // A category or shop that differs only in case or spaces from an existing one
-      // takes the spelling that is already in use.
-      category: existingSpelling(categoryInput.value, categories),
-      packageSize: optionalNumber(sizeInput),
-      packagePrice: optionalNumber(priceInput),
-      whereToBuy: existingSpelling(shopInput.value, shops),
-    };
-    const errors = validateIngredientDraft(draft, takenIds, knownIngredients);
-
-    /** @type {number | null} */
-    let factor = null;
-    if (unitChanged()) {
-      factor = factorFrom(oldAmountInput, newAmountInput);
-      if (factor === null) {
-        errors.push("Both amounts of the unit change must be greater than 0.");
-      }
-    }
-    showErrors(errors);
-    if (errors.length > 0) return;
-
-    if (factor !== null && draft.packageSize !== undefined) {
-      // The package size is still in the old unit, so it is converted with the same factor.
-      draft.packageSize = roundAmount(draft.packageSize * factor);
-    }
-    currentId = draft.id;
-    onSave({ ingredient: buildIngredientRecord(draft), factor });
-  }
-
-  /** @param {string[]} messages */
-  function showErrors(messages) {
-    errorsBox.replaceChildren(...messages.map((message) => el("li", "", message)));
-  }
-
-  return { open, showErrors };
-}
-
-/**
- * Asks how the units of imported ingredients convert. Resolves with one factor per change,
- * in the same order, or with null if the user cancels. Used by the ingredient import.
- * @param {UnitChange[]} changes
- * @returns {Promise<number[] | null>}
- */
-export function askUnitConversions(changes) {
-  const dialog = /** @type {HTMLDialogElement} */ (document.querySelector("#unit-dialog"));
-  const body = /** @type {HTMLElement} */ (document.querySelector("#unit-dialog-body"));
-  const errorsBox = /** @type {HTMLElement} */ (document.querySelector("#unit-dialog-errors"));
-  const applyButton = /** @type {HTMLButtonElement} */ (document.querySelector("#unit-dialog-apply"));
-  const cancelButton = /** @type {HTMLButtonElement} */ (document.querySelector("#unit-dialog-cancel"));
-
-  const items = changes.map((change) => {
-    const { line, oldInput, newInput } = conversionLine(change.oldUnit, change.newUnit);
-    const affected = el("p", "muted", "");
-    const block = el("div", "unit-change", el("p", "", `${change.name}: the unit changes.`), line, affected);
-
-    const refresh = () => {
-      const factor = factorFrom(oldInput, newInput);
-      affected.textContent =
-        factor === null ? "Both amounts must be greater than 0." : unitChangeText(factor, change.usingNames);
-    };
-    oldInput.addEventListener("input", refresh);
-    newInput.addEventListener("input", refresh);
-    refresh();
-    return { block, oldInput, newInput };
-  });
-
-  body.replaceChildren(...items.map((item) => item.block));
-  errorsBox.replaceChildren();
-  dialog.showModal();
-
-  return new Promise((resolve) => {
-    applyButton.onclick = () => {
-      const factors = items.map((item) => factorFrom(item.oldInput, item.newInput));
-      if (factors.some((factor) => factor === null)) {
-        errorsBox.replaceChildren(el("li", "", "Both amounts of every unit change must be greater than 0."));
-        return;
-      }
-      dialog.close();
-      resolve(/** @type {number[]} */ (factors));
-    };
-    cancelButton.onclick = () => {
-      dialog.close();
-      resolve(null);
-    };
-    // Escape closes the dialog without a choice, which cancels the import.
-    dialog.oncancel = () => resolve(null);
-  });
-}
-
-/**
- * Creates the amount fields of a conversion, "[1] old = [1] new", both starting at 1.
- * @param {string} oldUnit
- * @param {string} newUnit
- * @returns {{ line: HTMLElement, oldInput: HTMLInputElement, newInput: HTMLInputElement }}
- */
-function conversionLine(oldUnit, newUnit) {
-  const oldInput = numberInput(`Amount in ${oldUnit}`);
-  const newInput = numberInput(`Amount in ${newUnit}`);
-  const line = el("p", "unit-conversion", oldInput, ` ${oldUnit} = `, newInput, ` ${newUnit}`);
-  return { line, oldInput, newInput };
-}
-
-/**
- * @param {string} label
- * @returns {HTMLInputElement}
- */
-function numberInput(label) {
-  const input = el("input");
-  input.type = "number";
-  input.min = "0";
-  input.step = "any";
-  input.value = "1";
-  input.setAttribute("aria-label", label);
-  return input;
+function fillList(id, values) {
+  const list = /** @type {HTMLDataListElement} */ (document.querySelector(`#${id}`));
+  list.replaceChildren(
+    ...[...new Set(values)].sort(compareText).map((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      return option;
+    }),
+  );
 }
 
 /**

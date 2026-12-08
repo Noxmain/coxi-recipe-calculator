@@ -13,56 +13,55 @@
 </head>
 <body>
   <main class="page">
-    <h1 class="app-name">Coxi Recipe Calculator Ingredients</h1>
-
-    <!-- List of all ingredients. Shown by default. -->
-    <div id="list-view">
-      <div class="title-row">
-        <img class="app-logo" src="../icons/icon.svg" alt="" width="40" height="40">
-        <h2 class="page-title">Ingredients</h2>
-      </div>
-
-      <div class="inventory-actions">
-        <a class="button-link" href="../">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#back"/></svg>
-          Back to plan
+    <header class="site-header">
+      <a class="site-title" href="../">Coxi Recipe Calculator</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a class="site-nav-link" href="../inventory/" title="Inventory">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#inventory"/></svg>
+          <span>Inventory</span>
         </a>
-        <button id="new-ingredient" type="button" class="button-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> New ingredient</button>
-        <label class="button-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#upload"/></svg>
-          Import ingredients file
-          <input id="ingredient-file" class="visually-hidden" type="file" accept=".json,application/json">
-        </label>
-        <button id="export-ingredients" type="button" class="button-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#download"/></svg>
-          Export ingredients file
-        </button>
-        <a id="help-link" class="button-link" href="https://github.com/Noxmain/coxi-recipe-calculator/blob/main/docs/USER_GUIDE.md#changing-and-uploading-ingredients"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#help"/></svg> Help</a>
-      </div>
+        <a class="site-nav-link" href="../recipes/" title="Recipes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#recipe-book"/></svg>
+          <span>Recipes</span>
+        </a>
+        <a class="site-nav-link" href="./" aria-current="page" title="Ingredients">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#ingredients"/></svg>
+          <span>Ingredients</span>
+        </a>
+      </nav>
+    </header>
 
-      <input id="ingredient-search" class="row-recipe inventory-search" type="search" placeholder="Search ingredient…" aria-label="Search ingredient" autocomplete="off">
-
-      <ul id="notices" class="notices"></ul>
-
-      <!-- Ingredients grouped by category. Filled by js/pages/ingredients.js. -->
-      <div id="ingredient-list"></div>
+    <div class="title-row">
+      <span class="section-icon app-logo">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#ingredients"/></svg>
+      </span>
+      <h2 class="page-title">Ingredients</h2>
     </div>
 
-    <!-- Editor for one ingredient. Hidden until an ingredient is opened or created. -->
-    <div id="editor-view" hidden>
-      <div class="title-row">
-        <img class="app-logo" src="../icons/icon.svg" alt="" width="40" height="40">
-        <input id="ingredient-name" class="event-name recipe-name" type="text" placeholder="Ingredient name" aria-label="Ingredient name">
-      </div>
+    <div class="inventory-actions">
+      <button id="new-ingredient" type="button" class="button-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> New ingredient</button>
+      <label class="button-link">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#upload"/></svg>
+        Import ingredients file
+        <input id="ingredient-file" class="visually-hidden" type="file" accept=".json,application/json">
+      </label>
+      <button id="export-ingredients" type="button" class="button-link">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#download"/></svg>
+        Export ingredients file
+      </button>
+      <a id="help-link" class="button-link" href="https://github.com/Noxmain/coxi-recipe-calculator/blob/main/docs/USER_GUIDE.md#changing-and-uploading-ingredients"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#help"/></svg> Help</a>
+    </div>
 
-      <div class="inventory-actions">
-        <button id="editor-back" type="button" class="button-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#back"/></svg>
-          Back to ingredients
-        </button>
-      </div>
+    <ul id="notices" class="notices"></ul>
 
-      <div class="recipe-fields">
+    <input id="ingredient-search" class="row-recipe inventory-search" type="search" placeholder="Search ingredient…" aria-label="Search ingredient" autocomplete="off">
+
+    <!-- Editor of the open ingredient. A new ingredient stays here, below the search field. An
+         existing ingredient is moved below its line by js/pages/ingredients.js. -->
+    <div id="editor-view" class="item-editor" hidden>
+      <input id="ingredient-name" class="item-name" type="text" placeholder="Ingredient name" aria-label="Ingredient name">
+
+      <div class="field-grid">
         <label class="field">
           <span>Unit</span>
           <input id="ingredient-unit" type="text" list="unit-options" autocomplete="off">
@@ -85,7 +84,7 @@
         </label>
       </div>
 
-      <!-- Shown as soon as the unit differs from the saved unit. -->
+      <!-- Shown as soon as the unit differs from the saved unit. Filled by js/ui/ingredient-editor.js. -->
       <div id="unit-change" class="unit-change" hidden>
         <p class="unit-conversion">
           <input id="unit-old-amount" type="number" min="0" step="any" value="1" aria-label="Amount in the old unit">
@@ -98,23 +97,37 @@
 
       <ul id="editor-errors" class="notices"></ul>
 
-      <button id="save-ingredient" type="button" class="calculate">Save in this browser</button>
-
-      <div class="downloads">
-        <button id="discard-ingredient" type="button" class="button-link" hidden>
+      <div class="editor-actions">
+        <button id="save-ingredient" type="button" class="calculate">Save in this browser</button>
+        <button id="discard-ingredient" type="button" class="discard-button" hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#trash"/></svg>
-          <span id="discard-label"></span>
         </button>
       </div>
     </div>
+
+    <div class="field-grid">
+      <label class="field">
+        <span>Show next to the name</span>
+        <select id="info-field">
+          <option value="unit" selected>Unit</option>
+          <option value="category">Category</option>
+          <option value="packageSize">Package size</option>
+          <option value="packagePrice">Package price</option>
+          <option value="whereToBuy">Shop</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- All ingredients grouped by category. Filled by js/pages/ingredients.js. -->
+    <div id="ingredient-list"></div>
   </main>
 
-  <!-- Suggestions for the form fields. Filled by js/ui/ingredient-editor.js. -->
+  <!-- Suggestions for the fields of the editor. Filled by js/ui/ingredient-editor.js. -->
   <datalist id="unit-options"></datalist>
   <datalist id="category-options"></datalist>
   <datalist id="shop-options"></datalist>
 
-  <!-- Unit conversion on import. Filled and shown by js/ui/ingredient-editor.js. -->
+  <!-- Unit conversion on import. Filled and shown by js/ui/unit-dialog.js. -->
   <dialog id="unit-dialog" class="share-dialog" aria-labelledby="unit-dialog-title">
     <h2 id="unit-dialog-title">Convert units</h2>
     <p class="muted">The file uses other units for some ingredients. Convert the amounts to the new unit, or cancel the import.</p>

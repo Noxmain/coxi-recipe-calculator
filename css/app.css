@@ -3,7 +3,8 @@
    Loaded after css/style.css. Sites that only reuse the Coxi look
    need style.css alone.
    Sections: title and people, planner, results, settings dialog,
-   inventory page, small screens, date picker on touch screens.
+   inventory page, lists and editors (recipes and ingredients),
+   small screens, date picker on touch screens.
    ============================================================ */
 
 /* ---------- Title, people count and logo ---------- */
@@ -14,11 +15,19 @@
   margin-bottom: 0.75rem;
 }
 
+/* The logo of the main page is an image. On the subpages a symbol with the round accent
+   background is used instead (class section-icon from style.css). Both have this size. */
 .app-logo {
   flex: none;
   width: 2.5rem;
   height: 2.5rem;
   margin-left: -0.25rem;
+}
+
+/* The symbol inside the round background of the title, sized to fill it well. */
+.app-logo .icon {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 /* Title and people count are large. Their width is set by js/ui/fit-input.js. */
@@ -31,10 +40,29 @@
   line-height: 1.1;
 }
 
+/* The titles of all pages (event name, inventory name, page title) have the same height,
+   so the distance below the header is the same on every page. */
+.event-name,
+.page-title {
+  height: 3rem;
+}
+
 .event-name {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
+}
+
+/* Page title next to the icon. Same size and box as the event name, but not an input. */
+.page-title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  margin-left: -0.5rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .people {
@@ -63,12 +91,18 @@
   height: 1.3rem;
 }
 
-/* ---------- Planner ---------- */
-.planner-section {
+/* ---------- Sections with a heading ---------- */
+/* The same look for the planner of the main page, the groups of the lists and the sections of
+   the editors. Only the spacing below differs, see the rules for .item-editor. */
+.planner-section,
+.list-group,
+.form-section {
   margin-bottom: 2.5rem;
 }
 
-.planner-section h3 {
+.planner-section h3,
+.list-group h3,
+.form-section h3 {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -79,6 +113,7 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+/* ---------- Planner ---------- */
 .rows {
   margin: 0;
   padding: 0;
@@ -306,13 +341,6 @@
   color: var(--color-alert);
 }
 
-/* Heading that separates the groups of the settings dialog. */
-.share-section-title {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
 .share-paste-field,
 .share-confirm {
   margin-top: 1rem;
@@ -409,46 +437,95 @@
   grid-template-columns: minmax(0, 1fr) 6rem 5rem;
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 36rem) {
-  .app-logo {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .event-name,
-  .people input {
-    font-size: 2rem;
-  }
-
-  .row {
-    grid-template-columns: 1fr 2.5rem;
-  }
-
-  .row.inventory-draft-row {
-    grid-template-columns: minmax(0, 1fr) 4.5rem 4rem;
-  }
-
-  .row-recipe-field {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .row-portions {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
+/* ---------- Lists: one line per item, the open item below its line ---------- */
+/* A line of the list: name button on the left, the detail or the download buttons on the right. */
+.row.list-row {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
-/* ---------- Recipe page ---------- */
-/* The title of a recipe takes the full width of the page. */
-.recipe-name {
-  flex: 1 1 auto;
+.list-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   width: 100%;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
 }
 
-/* Field group for type, servings, portion weight and the scale option. */
-.recipe-fields {
+.list-toggle:hover {
+  background: var(--color-hover);
+}
+
+/* The line of the open item keeps the hover background, so it is clear which one is open. */
+.list-toggle[aria-expanded="true"] {
+  background: var(--color-hover);
+}
+
+.list-marker {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* JSON and PDF download buttons side by side at the end of a recipe line. */
+.list-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* The detail next to the name of an ingredient, for example its unit. */
+.list-detail {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.9rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Editors of the open item ---------- */
+/* The editor sits below the line of its item inside a thin frame. */
+.item-editor {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.item-editor .form-section {
+  margin-bottom: 1.5rem;
+}
+
+/* Name in the editor. Same size as a heading of the list, not a page title. */
+.item-name {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+}
+
+.item-name:hover,
+.item-name:focus {
+  background: var(--color-hover);
+}
+
+.item-name:focus {
+  outline: none;
+}
+
+/* Field group for type, servings and portion weight, or for the ingredient fields. */
+.field-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 1rem;
@@ -507,54 +584,24 @@
   opacity: 1;
 }
 
-/* Recipe row in the list: name button on the left, PDF button on the right. */
-.row.recipe-row {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.recipe-open {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  padding: 0.4rem 0.5rem;
-  font: inherit;
-  font-weight: 700;
-  color: var(--color-text);
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.recipe-open:hover {
-  background: var(--color-hover);
-}
-
-.recipe-marker {
-  font-size: 0.8rem;
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-/* Ingredient row in the editor: search, amount, unit, remove. */
-.row.ingredient-row {
+/* Ingredient row in the recipe editor: search, amount, unit, remove. */
+.row.form-row {
   grid-template-columns: minmax(0, 1fr) 6rem 5rem 2.5rem;
 }
 
-.row.ingredient-row .row-recipe-field,
-.row.ingredient-row .row-portions {
+.row.form-row .row-recipe-field,
+.row.form-row .row-portions {
   grid-column: auto;
   grid-row: auto;
 }
 
-.ingredient-unit {
+/* Unit of an ingredient in a recipe row. Shown as text for a known ingredient. */
+.form-unit {
   padding-left: 0.25rem;
 }
 
 /* Unit of an ingredient that does not exist yet: a text field. */
-.ingredient-unit-input {
+.form-unit-input {
   width: 100%;
   min-height: 2.5rem;
   padding: 0.4rem 0.5rem;
@@ -565,17 +612,17 @@
   border-radius: var(--radius);
 }
 
-.ingredient-unit-input:hover,
-.ingredient-unit-input:focus {
+.form-unit-input:hover,
+.form-unit-input:focus {
   background: var(--color-hover);
 }
 
-.ingredient-unit-input:focus {
+.form-unit-input:focus {
   outline: none;
 }
 
-/* Working steps: one text area for the whole text. It is a block, so no gap appears below it. */
-.step-text {
+/* Multi-line text, for example the working steps. It is a block, so no gap appears below it. */
+.form-textarea {
   display: block;
   width: 100%;
   min-height: 2.5rem;
@@ -589,12 +636,12 @@
   resize: vertical;
 }
 
-.step-text:hover,
-.step-text:focus {
+.form-textarea:hover,
+.form-textarea:focus {
   background: var(--color-hover);
 }
 
-.step-text:focus {
+.form-textarea:focus {
   outline: none;
 }
 
@@ -603,31 +650,49 @@
   margin: 0 0 1rem;
 }
 
-@media (max-width: 36rem) {
-  .row.ingredient-row {
-    grid-template-columns: minmax(0, 1fr) 4.5rem 4rem 2.5rem;
-  }
-}
-
-/* Page title next to the logo. Same size as the event name, but not an input. */
-.page-title {
-  margin: 0;
-  padding: 0.1rem 0.5rem;
-  margin-left: -0.5rem;
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-/* JSON and PDF download buttons side by side at the end of a recipe row. */
-.recipe-actions {
+/* Save and discard in one row. The save button takes the rest of the width. */
+.editor-actions {
   display: flex;
-  gap: 0.25rem;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.editor-actions .calculate {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+/* Discards or deletes the saved version. Square, same height as the save button, icon only. */
+.discard-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0;
+  color: var(--color-background);
+  background: var(--color-alert);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.discard-button:hover {
+  opacity: 0.85;
+}
+
+.discard-button .icon {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 @media (max-width: 36rem) {
-  .page-title {
-    font-size: 2rem;
+  .row.form-row {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 4rem 2.5rem;
   }
 }
 
@@ -718,4 +783,41 @@
 .dialog-actions {
   flex-direction: row;
   justify-content: flex-end;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 36rem) {
+  .app-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .app-logo .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .event-name,
+  .people input,
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr 2.5rem;
+  }
+
+  .row.inventory-draft-row {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 4rem;
+  }
+
+  .row-recipe-field {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .row-portions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }

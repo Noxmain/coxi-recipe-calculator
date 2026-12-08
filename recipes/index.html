@@ -13,52 +13,51 @@
 </head>
 <body>
   <main class="page">
-    <h1 class="app-name">Coxi Recipe Calculator Recipes</h1>
-
-    <!-- List of all recipes. Shown by default. -->
-    <div id="list-view">
-      <div class="title-row">
-        <img class="app-logo" src="../icons/icon.svg" alt="" width="40" height="40">
-        <h2 class="page-title">Recipes</h2>
-      </div>
-
-      <div class="inventory-actions">
-        <a class="button-link" href="../">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#back"/></svg>
-          Back to plan
+    <header class="site-header">
+      <a class="site-title" href="../">Coxi Recipe Calculator</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a class="site-nav-link" href="../inventory/" title="Inventory">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#inventory"/></svg>
+          <span>Inventory</span>
         </a>
-        <button id="new-recipe" type="button" class="button-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> New recipe</button>
-        <label class="button-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#upload"/></svg>
-          Import recipe file
-          <input id="recipe-file" class="visually-hidden" type="file" accept=".json,application/json">
-        </label>
-        <a id="help-link" class="button-link" href="https://github.com/Noxmain/coxi-recipe-calculator/blob/main/docs/USER_GUIDE.md#changing-and-uploading-recipes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#help"/></svg> Help</a>
-      </div>
+        <a class="site-nav-link" href="./" aria-current="page" title="Recipes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#recipe-book"/></svg>
+          <span>Recipes</span>
+        </a>
+        <a class="site-nav-link" href="../ingredients/" title="Ingredients">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#ingredients"/></svg>
+          <span>Ingredients</span>
+        </a>
+      </nav>
+    </header>
 
-      <input id="recipe-search" class="row-recipe inventory-search" type="search" placeholder="Search recipe…" aria-label="Search recipe" autocomplete="off">
-
-      <ul id="notices" class="notices"></ul>
-
-      <!-- Recipes grouped by type. Filled by js/pages/recipes.js. -->
-      <div id="recipe-list"></div>
+    <div class="title-row">
+      <span class="section-icon app-logo">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#recipe-book"/></svg>
+      </span>
+      <h2 class="page-title">Recipes</h2>
     </div>
 
-    <!-- Editor for one recipe. Hidden until a recipe is opened or created. -->
-    <div id="editor-view" hidden>
-      <div class="title-row">
-        <img class="app-logo" src="../icons/icon.svg" alt="" width="40" height="40">
-        <input id="recipe-name" class="event-name recipe-name" type="text" placeholder="Recipe name" aria-label="Recipe name">
-      </div>
+    <div class="inventory-actions">
+      <button id="new-recipe" type="button" class="button-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> New recipe</button>
+      <label class="button-link">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#upload"/></svg>
+        Import recipe file
+        <input id="recipe-file" class="visually-hidden" type="file" accept=".json,application/json">
+      </label>
+      <a id="help-link" class="button-link" href="https://github.com/Noxmain/coxi-recipe-calculator/blob/main/docs/USER_GUIDE.md#changing-and-uploading-recipes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#help"/></svg> Help</a>
+    </div>
 
-      <div class="inventory-actions">
-        <button id="editor-back" type="button" class="button-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#back"/></svg>
-          Back to recipes
-        </button>
-      </div>
+    <ul id="notices" class="notices"></ul>
 
-      <div class="recipe-fields">
+    <input id="recipe-search" class="row-recipe inventory-search" type="search" placeholder="Search recipe…" aria-label="Search recipe" autocomplete="off">
+
+    <!-- Editor of the open recipe. A new recipe stays here, below the search field. An existing
+         recipe is moved below its row by js/pages/recipes.js. -->
+    <div id="editor-view" class="item-editor" hidden>
+      <input id="recipe-name" class="item-name" type="text" placeholder="Recipe name" aria-label="Recipe name">
+
+      <div class="field-grid">
         <label class="field">
           <span>Type</span>
           <select id="recipe-type">
@@ -77,7 +76,7 @@
         </label>
       </div>
 
-      <section class="planner-section">
+      <section class="form-section">
         <h3>
           Ingredients
           <!-- Sits on the heading line, so showing or hiding it does not move the page. -->
@@ -87,29 +86,26 @@
         <button id="add-ingredient" type="button" class="add-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#plus"/></svg> Add ingredient</button>
       </section>
 
-      <section class="planner-section">
+      <section class="form-section">
         <h3>Working steps</h3>
-        <textarea id="editor-steps" class="step-text" rows="10" aria-label="Working steps"></textarea>
+        <textarea id="editor-steps" class="form-textarea" rows="10" aria-label="Working steps"></textarea>
       </section>
 
       <ul id="editor-errors" class="notices"></ul>
 
-      <!-- Shown above the save buttons when the recipe creates new ingredients. Filled by js/ui/recipe-editor.js. -->
+      <!-- Shown above the save button when the recipe creates new ingredients. Filled by js/ui/recipe-editor.js. -->
       <p id="new-ingredient-note" class="muted form-note" hidden></p>
 
-      <button id="save-recipe" type="button" class="calculate">Save in this browser</button>
-
-      <div class="downloads">
-        <button id="download-recipe" type="button" class="download-button">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#download"/></svg>
-          Download recipe file
-        </button>
-        <button id="discard-recipe" type="button" class="button-link" hidden>
+      <div class="editor-actions">
+        <button id="save-recipe" type="button" class="calculate">Save in this browser</button>
+        <button id="discard-recipe" type="button" class="discard-button" hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#trash"/></svg>
-          <span id="discard-label"></span>
         </button>
       </div>
     </div>
+
+    <!-- Recipes grouped by type. Filled by js/pages/recipes.js. -->
+    <div id="recipe-list"></div>
   </main>
 
   <!-- Suggestions for the unit field of a recipe row. Filled by js/ui/recipe-editor.js. -->

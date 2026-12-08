@@ -13,13 +13,29 @@
 </head>
 <body>
   <main class="page">
-    <h1 class="app-name">Coxi Recipe Calculator</h1>
+    <header class="site-header">
+      <a class="site-title" href="./">Coxi Recipe Calculator</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a class="site-nav-link" href="inventory/" title="Inventory">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#inventory"/></svg>
+          <span>Inventory</span>
+        </a>
+        <a class="site-nav-link" href="recipes/" title="Recipes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#recipe-book"/></svg>
+          <span>Recipes</span>
+        </a>
+        <a class="site-nav-link" href="ingredients/" title="Ingredients">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#ingredients"/></svg>
+          <span>Ingredients</span>
+        </a>
+      </nav>
+    </header>
 
     <div class="title-row">
       <img class="app-logo" src="icons/icon.svg" alt="" width="40" height="40">
       <input id="event-name" class="event-name" type="text" placeholder="Event name" aria-label="Event name">
-      <button id="share-open" type="button" class="share-button" aria-label="Settings" title="Settings">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#settings"/></svg>
+      <button id="share-open" type="button" class="share-button" aria-label="Share plan" title="Share plan">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#share"/></svg>
       </button>
     </div>
 
@@ -85,7 +101,7 @@
     <section id="results" class="results" hidden></section>
   </main>
 
-  <!-- Settings dialog. Opened by the settings button, handled by js/ui/share.js. -->
+  <!-- Share dialog, opened by the share button, handled by js/ui/share.js. -->
   <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
     <header class="share-header">
       <h2 id="share-title">Share plan</h2>
@@ -125,40 +141,6 @@
             <span class="share-option-hint">For a link that opened in the browser instead of this app</span>
           </span>
         </button>
-      </div>
-
-      <h3 class="share-section-title">Settings</h3>
-
-      <div class="share-actions">
-        <a class="share-option" href="inventory/">
-          <span class="share-option-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#inventory"/></svg>
-          </span>
-          <span class="share-option-text">
-            <span class="share-option-title">Edit inventory</span>
-            <span class="share-option-hint">Amounts you have at home</span>
-          </span>
-        </a>
-
-        <a class="share-option" href="recipes/">
-          <span class="share-option-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#recipe-book"/></svg>
-          </span>
-          <span class="share-option-text">
-            <span class="share-option-title">Edit recipes</span>
-            <span class="share-option-hint">Browse, change and add recipes</span>
-          </span>
-        </a>
-
-        <a class="share-option" href="ingredients/">
-          <span class="share-option-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#ingredients"/></svg>
-          </span>
-          <span class="share-option-text">
-            <span class="share-option-title">Edit ingredients</span>
-            <span class="share-option-hint">Units, prices and shops</span>
-          </span>
-        </a>
 
         <button id="export-changes" type="button" class="share-option share-option-danger" hidden>
           <span class="share-option-icon">
@@ -169,7 +151,7 @@
             <span class="share-option-hint">One file per change, ready for a pull request</span>
           </span>
         </button>
-        
+
         <button id="data-reset" type="button" class="share-option share-option-danger">
           <span class="share-option-icon">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#trash"/></svg>

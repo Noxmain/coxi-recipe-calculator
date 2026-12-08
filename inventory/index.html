@@ -13,18 +13,32 @@
 </head>
 <body>
   <main class="page">
-    <h1 class="app-name">Coxi Recipe Calculator Inventory</h1>
+    <header class="site-header">
+      <a class="site-title" href="../">Coxi Recipe Calculator</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a class="site-nav-link" href="./" aria-current="page" title="Inventory">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#inventory"/></svg>
+          <span>Inventory</span>
+        </a>
+        <a class="site-nav-link" href="../recipes/" title="Recipes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#recipe-book"/></svg>
+          <span>Recipes</span>
+        </a>
+        <a class="site-nav-link" href="../ingredients/" title="Ingredients">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#ingredients"/></svg>
+          <span>Ingredients</span>
+        </a>
+      </nav>
+    </header>
 
     <div class="title-row">
-      <img class="app-logo" src="../icons/icon.svg" alt="" width="40" height="40">
+      <span class="section-icon app-logo">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#inventory"/></svg>
+      </span>
       <input id="inventory-name" class="event-name" type="text" placeholder="Inventory name" aria-label="Inventory name">
     </div>
 
     <div class="inventory-actions">
-      <a class="button-link" href="../">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#back"/></svg>
-        Back to plan
-      </a>
       <label class="button-link">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../icons/sprite.svg#upload"/></svg>
         Load inventory file

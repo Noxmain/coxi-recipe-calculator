@@ -1,9 +1,8 @@
 // @ts-check
-// Form for one recipe: name, type, servings, portion weight, ingredients and working
-// steps. The form shows and reads the data. The rules are in js/core/recipe-editing.js.
-// Ingredients that do not exist yet are created when the recipe is saved or downloaded.
-// The form lists them above the save button. Saving, downloading and discarding are
-// handed to the page through callbacks.
+// Form for one recipe: name, type, servings, portion weight, ingredients and working steps.
+// The form shows and reads the data. The rules are in js/core/recipe-editing.js. The page
+// decides what happens with a checked recipe: it stores it, closes the form or exports it.
+// Ingredients that do not exist yet are listed above the save button.
 import {
   buildRecipeFile,
   comparableName,
@@ -14,7 +13,7 @@ import {
   validateRecipeDraft,
 } from "../core/recipe-editing.js";
 import { compareText, indexById } from "../core/utils.js";
-import { downloadJson, el } from "./dom.js";
+import { el } from "./dom.js";
 import { createIcon } from "./icon.js";
 
 /** @typedef {import("../core/types.js").Ingredient} Ingredient */
@@ -24,30 +23,38 @@ import { createIcon } from "./icon.js";
 
 /**
  * @typedef {Object} EditorOptions
- * @property {Ingredient[]} ingredients All ingredients, merged with the saved ones.
- * @property {(recipe: Recipe, created: Ingredient[]) => void} onSave Receives the recipe file
- *   and the ingredients that the recipe creates.
- * @property {(created: Ingredient[]) => void} onIngredientsCreated Called when a download
- *   created ingredients.
- * @property {(id: string) => void} onDiscard Asks the page to discard or delete the recipe.
- * @property {() => void} onBack
+ * @property {(recipe: Recipe, created: Ingredient[]) => void} onSave Receives the checked
+ *   recipe and the ingredients that it creates. The page stores both.
+ * @property {(id: string) => void} onDiscard Asks the page to discard or delete the saved
+ *   version of the recipe.
  */
 
 /**
  * @typedef {Object} OpenOptions
  * @property {Recipe | null} recipe Null for a new recipe.
+ * @property {Ingredient[]} ingredients All ingredients that exist now.
  * @property {Set<string> | null} takenIds Ids a new recipe must not use. Null when editing.
- * @property {string | null} discardLabel Text of the discard button, or null to hide it.
+ * @property {string | null} discardLabel Tooltip and label of the discard button, or null to hide it.
  */
 
-const UNIT_LIST_ID = "recipe-unit-options";
+/**
+ * @typedef {Object} CheckedRecipe
+ * @property {Recipe} recipe The recipe file, with an id for every row.
+ * @property {Ingredient[]} created Ingredients that the recipe creates.
+ */
 
 /**
  * Connects the recipe form in recipes/index.html.
  * @param {EditorOptions} options
- * @returns {{ open: (options: OpenOptions) => void }}
+ * @returns {{
+ *   open: (options: OpenOptions) => void,
+ *   check: () => CheckedRecipe | null,
+ *   markSaved: () => void,
+ *   hasUnsavedChanges: () => boolean
+ * }} check() validates the form and gives the recipe its id. markSaved() remembers the
+ *   current form content as saved, after the page has stored it.
  */
-export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, onDiscard, onBack }) {
+export function createRecipeEditor({ onSave, onDiscard }) {
   const nameInput = /** @type {HTMLInputElement} */ (document.querySelector("#recipe-name"));
   const typeSelect = /** @type {HTMLSelectElement} */ (document.querySelector("#recipe-type"));
   const servingsInput = /** @type {HTMLInputElement} */ (document.querySelector("#recipe-servings"));
@@ -55,18 +62,16 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   const scaleButton = /** @type {HTMLButtonElement} */ (document.querySelector("#scale-button"));
   const ingredientsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-ingredients"));
   const stepsInput = /** @type {HTMLTextAreaElement} */ (document.querySelector("#editor-steps"));
-  const unitOptions = /** @type {HTMLDataListElement} */ (document.querySelector(`#${UNIT_LIST_ID}`));
+  const unitOptions = /** @type {HTMLDataListElement} */ (document.querySelector("#recipe-unit-options"));
   const newIngredientNote = /** @type {HTMLElement} */ (document.querySelector("#new-ingredient-note"));
   const errorsBox = /** @type {HTMLElement} */ (document.querySelector("#editor-errors"));
   const saveButton = /** @type {HTMLButtonElement} */ (document.querySelector("#save-recipe"));
-  const downloadButton = /** @type {HTMLButtonElement} */ (document.querySelector("#download-recipe"));
   const discardButton = /** @type {HTMLButtonElement} */ (document.querySelector("#discard-recipe"));
-  const discardText = /** @type {HTMLElement} */ (document.querySelector("#discard-label"));
+  const addButton = /** @type {HTMLButtonElement} */ (document.querySelector("#add-ingredient"));
 
-  /** Ingredients that exist, including the ones created in this session. */
-  const known = [...ingredients];
-
-  /** Id of the recipe. Null for a new recipe until its first successful save or download. */
+  /** Ingredients that exist. Set by open(). */
+  let known = /** @type {Ingredient[]} */ ([]);
+  /** Id of the recipe. Null for a new recipe until its first check. */
   let currentId = /** @type {string | null} */ (null);
   /** @type {Set<string> | null} */
   let takenIds = null;
@@ -76,25 +81,26 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
    * @type {{ servings: number, portionWeight: number | undefined }}
    */
   let base = { servings: 1, portionWeight: undefined };
+  /** The form content (without the id) when the recipe was opened or saved. */
+  let savedState = "";
 
-  document.querySelector("#editor-back")?.addEventListener("click", () => onBack());
-  document.querySelector("#add-ingredient")?.addEventListener("click", () => {
+  addButton.addEventListener("click", () => {
     addIngredientRow(null).focus();
   });
   servingsInput.addEventListener("input", updateScaleButton);
   portionInput.addEventListener("input", updateScaleButton);
   scaleButton.addEventListener("click", scaleToNewValues);
   saveButton.addEventListener("click", save);
-  downloadButton.addEventListener("click", download);
   discardButton.addEventListener("click", () => {
     if (currentId !== null) onDiscard(currentId);
   });
 
   /**
-   * Shows the form with the given recipe, or an empty form for a new recipe.
+   * Fills the form with the given recipe, or with an empty form for a new recipe.
    * @param {OpenOptions} options
    */
-  function open({ recipe, takenIds: taken, discardLabel }) {
+  function open({ recipe, ingredients, takenIds: taken, discardLabel }) {
+    known = [...ingredients];
     takenIds = taken;
     currentId = recipe ? recipe.id : null;
     nameInput.value = recipe ? recipe.name : "";
@@ -102,7 +108,6 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     servingsInput.value = String(recipe?.servings ?? 1);
     portionInput.value = recipe?.portionWeight === undefined ? "" : String(recipe.portionWeight);
     base = { servings: recipe?.servings ?? 1, portionWeight: recipe?.portionWeight };
-    updateScaleButton();
     fillUnitOptions();
 
     ingredientsBox.replaceChildren();
@@ -115,11 +120,19 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
 
     stepsInput.value = recipe?.steps ?? "";
 
+    // The discard button is an icon only. Its label is kept in the tooltip and for screen readers.
     discardButton.hidden = discardLabel === null;
-    // Only the text changes, so the trash icon in front of it stays.
-    discardText.textContent = discardLabel ?? "";
+    discardButton.title = discardLabel ?? "";
+    discardButton.setAttribute("aria-label", discardLabel ?? "");
     showErrors([]);
+    updateScaleButton();
     updateNewIngredientNote();
+    markSaved();
+  }
+
+  /** Remembers the current form content as saved. */
+  function markSaved() {
+    savedState = snapshot();
   }
 
   /** Fills the unit suggestions with the units of all known ingredients. */
@@ -198,18 +211,18 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     amount.setAttribute("aria-label", "Amount");
     const amountLabel = el("label", "row-portions", amount);
 
-    const unitText = el("span", "ingredient-unit muted");
-    const unitInput = el("input", "ingredient-unit-input");
+    const unitText = el("span", "form-unit muted");
+    const unitInput = el("input", "form-unit-input");
     unitInput.type = "text";
     unitInput.placeholder = "Unit";
-    unitInput.setAttribute("list", UNIT_LIST_ID);
+    unitInput.setAttribute("list", "recipe-unit-options");
     unitInput.setAttribute("aria-label", "Unit");
 
     const remove = el("button", "row-delete", createIcon("close"));
     remove.type = "button";
     remove.setAttribute("aria-label", "Remove ingredient");
 
-    const item = el("li", "row ingredient-row", field, amountLabel, unitText, unitInput, remove);
+    const item = el("li", "row form-row", field, amountLabel, unitText, unitInput, remove);
 
     /** Shows the unit as text for a known ingredient, and as a text field for every other row. */
     function showUnit() {
@@ -302,7 +315,7 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     for (const child of [...ingredientsBox.children]) {
       const item = /** @type {HTMLElement} */ (child);
       const typed = /** @type {HTMLInputElement} */ (item.querySelector(".row-recipe")).value.trim();
-      const unit = /** @type {HTMLInputElement} */ (item.querySelector(".ingredient-unit-input")).value.trim();
+      const unit = /** @type {HTMLInputElement} */ (item.querySelector(".form-unit-input")).value.trim();
       const amountText = /** @type {HTMLInputElement} */ (item.querySelector(".row-portions-input")).value.trim();
       const amount = Number(amountText);
 
@@ -334,6 +347,15 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   }
 
   /**
+   * The form content without the id, as text. Two equal texts mean that nothing was changed.
+   * @returns {string}
+   */
+  function snapshot() {
+    const { id, ...content } = readDraft();
+    return JSON.stringify(content);
+  }
+
+  /**
    * Lists the ingredients that the recipe creates, above the save button. Names that differ
    * only in case or spaces are listed once.
    */
@@ -351,13 +373,13 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
   }
 
   /**
-   * Reads and checks the form. Shows the problems and returns null if something is wrong.
-   * Otherwise returns the recipe file and the ingredients that it creates.
-   * @returns {{ recipe: Recipe, created: Ingredient[] } | null}
+   * Checks the form and gives the recipe its id. Shows the problems and returns null if
+   * something is wrong.
+   * @returns {CheckedRecipe | null}
    */
-  function checkedRecipe() {
+  function check() {
     const draft = readDraft();
-    // The id is fixed by the first successful save or download, so later name changes keep it.
+    // The id is fixed by the first save, so later name changes keep it.
     draft.id = currentId ?? createUniqueId(draft.name, takenIds ?? new Set());
     const errors = validateRecipeDraft(draft, indexById(known), takenIds);
     showErrors(errors);
@@ -370,26 +392,10 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     return { recipe: buildRecipeFile(resolved.draft), created: resolved.created };
   }
 
+  /** Checks the form and hands the recipe to the page. */
   function save() {
-    const result = checkedRecipe();
-    if (!result) return;
-    known.push(...result.created);
-    fillUnitOptions();
-    onSave(result.recipe, result.created);
-  }
-
-  /** Downloads the recipe as a file that can be added to recipes/ by pull request. */
-  function download() {
-    const result = checkedRecipe();
-    if (!result) return;
-
-    if (result.created.length > 0) {
-      known.push(...result.created);
-      fillUnitOptions();
-      onIngredientsCreated(result.created);
-    }
-    updateNewIngredientNote();
-    downloadJson(result.recipe, `${result.recipe.id}.json`);
+    const result = check();
+    if (result) onSave(result.recipe, result.created);
   }
 
   /** @param {string[]} messages */
@@ -397,5 +403,10 @@ export function createRecipeEditor({ ingredients, onSave, onIngredientsCreated, 
     errorsBox.replaceChildren(...messages.map((message) => el("li", "", message)));
   }
 
-  return { open };
+  return {
+    open,
+    check,
+    markSaved,
+    hasUnsavedChanges: () => snapshot() !== savedState,
+  };
 }
