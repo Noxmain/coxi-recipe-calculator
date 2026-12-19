@@ -64,14 +64,14 @@ If you change the plan, the number of people or the inventory after calculating,
 
 ### Results
 
-After calculating, four buttons create PDF files:
+After calculating, four buttons create PDF files, in this order:
 
 | Button | Contents |
 |---|---|
 | **Recipes PDF** | One A4 page per planned recipe, with the amounts for the planned portions, the date if set, and the working steps. |
-| **Sorting list PDF** | The ingredients of each section (Mains, Spreads, Others) with the summed amounts. It shows where and how much of each ingredient goes. |
-| **Labels PDF** | Labels for the containers, one per planned recipe, with the ingredient names but without amounts. Six rows and two columns fit on one A4 page. Cut them out and fill in the allergens by hand with a highlighter. |
 | **Shopping list PDF** | The shopping list grouped by shop, with the needed amount, the amount in stock, the amount to buy, the number of packages and an empty box to tick off each item. At the end is the price estimate. |
+| **Ingredient sorting list PDF** | All ingredients of the plan in alphabetical order, with the total amount. Below each ingredient, in small grey type, every planned meal that uses it: the type (Main, Spread or Other), the recipe name and the amount that meal needs. A recipe planned twice appears twice. It shows where each amount goes. |
+| **Labels PDF** | Labels for the containers, one per planned recipe, with the ingredient names but without amounts. Six rows and two columns fit on one A4 page. Cut them out and fill in the allergens by hand with a highlighter. |
 
 Amounts are shown with up to four decimals, for example `0.0075 bulb`. Prices are shown with two decimals. The calculation itself is never rounded.
 

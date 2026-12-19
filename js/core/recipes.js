@@ -6,11 +6,25 @@ import { compareText, requireIngredient } from "./utils.js";
 /** @typedef {import("./planner.js").PlanEntry} PlanEntry */
 
 /**
- * @typedef {Object} TypeAmount
+ * One planned meal that uses an ingredient, with the amount it needs.
+ * @typedef {Object} RecipeUse
+ * @property {string} recipeId
+ * @property {string} recipeName
+ * @property {Recipe["type"]} type
+ * @property {number} amount Amount for this planned meal, not rounded.
+ */
+
+/**
+ * One ingredient of the plan with its total amount and the planned meals that use it.
+ * @typedef {Object} IngredientUsage
  * @property {string} name
  * @property {string} unit
- * @property {number} amount Summed amount, not rounded.
+ * @property {number} total Sum of all planned meals, not rounded.
+ * @property {RecipeUse[]} uses One entry per planned meal. Sorted by recipe type (main, spread, other), then by name.
  */
+
+/** Order of the recipe types in lists. */
+const TYPE_ORDER = /** @type {const} */ (["main", "spread", "other"]);
 
 /**
  * Number of people the ingredient amounts of a recipe are written for.
@@ -115,38 +129,57 @@ function sortedNames(names) {
 }
 
 /**
- * Sums up the amounts of each ingredient per recipe type, for the planned entries.
- * Each list is sorted by name. Used for the sorting list.
+ * For the sorting list: every ingredient of the planned entries with its total amount,
+ * and every planned meal that uses it with the amount of that meal. A recipe planned
+ * several times appears once per planned meal, so the meals are not added up. Ingredients
+ * are sorted by name. The uses of an ingredient are sorted by type (main, spread, other),
+ * then by recipe name. Meals of the same recipe keep the order of the plan.
  * @param {PlanEntry[]} entries
  * @param {Map<string, Ingredient>} ingredientsById
- * @returns {Record<Recipe["type"], TypeAmount[]>}
+ * @returns {IngredientUsage[]}
  */
-export function sumAmountsByType(entries, ingredientsById) {
-  /** @type {Record<Recipe["type"], Map<string, number>>} */
-  const totals = { main: new Map(), spread: new Map(), other: new Map() };
+export function sumAmountsByIngredient(entries, ingredientsById) {
+  /** @type {Map<string, { total: number, uses: RecipeUse[] }>} */
+  const byIngredient = new Map();
 
   for (const { recipe, portions } of entries) {
     const factor = getScaleFactor(recipe, portions);
-    const sums = totals[recipe.type];
     for (const { ingredientId, amount } of recipe.ingredients) {
-      sums.set(ingredientId, (sums.get(ingredientId) ?? 0) + amount * factor);
+      const scaled = amount * factor;
+      const entry = byIngredient.get(ingredientId) ?? { total: 0, uses: [] };
+      entry.total += scaled;
+      entry.uses.push({
+        recipeId: recipe.id,
+        recipeName: recipe.name,
+        type: recipe.type,
+        amount: scaled,
+      });
+      byIngredient.set(ingredientId, entry);
     }
   }
 
-  /** @param {Map<string, number>} sums @returns {TypeAmount[]} */
-  const toSortedList = (sums) =>
-    [...sums]
-      .map(([id, amount]) => {
-        const ingredient = requireIngredient(ingredientsById, id);
-        return { name: ingredient.name, unit: ingredient.unit, amount };
-      })
-      .sort((a, b) => compareText(a.name, b.name));
+  return [...byIngredient]
+    .map(([id, entry]) => {
+      const ingredient = requireIngredient(ingredientsById, id);
+      return {
+        name: ingredient.name,
+        unit: ingredient.unit,
+        total: entry.total,
+        uses: [...entry.uses].sort(compareUse),
+      };
+    })
+    .sort((a, b) => compareText(a.name, b.name));
+}
 
-  return {
-    main: toSortedList(totals.main),
-    spread: toSortedList(totals.spread),
-    other: toSortedList(totals.other),
-  };
+/**
+ * Sorts recipe uses by type (main, spread, other), then by recipe name.
+ * The sort is stable, so meals of the same recipe keep the order of the plan.
+ * @param {RecipeUse} a
+ * @param {RecipeUse} b
+ * @returns {number}
+ */
+function compareUse(a, b) {
+  return TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || compareText(a.recipeName, b.recipeName);
 }
 
 /**

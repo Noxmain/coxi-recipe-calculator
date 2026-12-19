@@ -1,12 +1,12 @@
 // @ts-check
 // Entry point of the main page. Loads the data, wires the planner, the inventory
-// import, the Calculate button, the PDF downloads and the settings dialog.
+// import, the Calculate button, the PDF downloads and the share dialog.
 // Results are never recalculated in the background. A relevant change hides
 // them, and the user has to press Calculate again.
 // The plan is also kept in the local storage of this browser, so the home screen
 // app still has it when it starts without a query string.
 import { isWholeNumberAtLeastOne, resolvePlan } from "../core/planner.js";
-import { calculateNeededAmounts, sumAmountsByType } from "../core/recipes.js";
+import { calculateNeededAmounts, sumAmountsByIngredient } from "../core/recipes.js";
 import { buildShoppingItems, groupByShop, summarizePrices } from "../core/shopping.js";
 import { indexById, slugify } from "../core/utils.js";
 import { loadAppData } from "../data.js";
@@ -208,7 +208,7 @@ function start(ingredients, recipes) {
           downloadPdf(buildRecipesPdf(entries, ingredientsById), fileName("recipes", currentEventName())),
         sorting: () =>
           downloadPdf(
-            buildSortingPdf(sumAmountsByType(entries, ingredientsById)),
+            buildSortingPdf(sumAmountsByIngredient(entries, ingredientsById)),
             fileName("sorting-list", currentEventName()),
           ),
         labels: () =>

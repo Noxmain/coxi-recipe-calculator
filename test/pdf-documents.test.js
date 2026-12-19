@@ -75,15 +75,25 @@ test("the shopping list shows the price estimate and a lower-bound note when pri
   assert.ok(text.includes("lower bounds"));
 });
 
-test("the sorting list shows the amounts per type", () => {
-  const definition = buildSortingPdf({
-    main: [{ name: "Onion", unit: "piece", amount: 3 }],
-    spread: [],
-    other: [{ name: "Olive oil", unit: "ml", amount: 45 }],
-  });
+test("the sorting list shows each ingredient with its total and, below it, the recipes with their type", () => {
+  const definition = buildSortingPdf([
+    {
+      name: "Carrots",
+      unit: "g",
+      total: 107,
+      uses: [
+        { recipeId: "vege-don", recipeName: "Vege don", type: "main", amount: 7 },
+        { recipeId: "glass-noodle-salad", recipeName: "Glass noodle salad", type: "spread", amount: 100 },
+      ],
+    },
+  ]);
   const text = JSON.stringify(definition);
-  assert.ok(text.includes("3 piece"));
-  assert.ok(text.includes("45 ml"));
+  assert.ok(text.includes("Ingredient sorting list"));
+  assert.ok(text.includes("107 g"));
+  assert.ok(text.includes("Main: Vege don"));
+  assert.ok(text.includes("7 g"));
+  assert.ok(text.includes("Spread: Glass noodle salad"));
+  assert.ok(text.includes("100 g"));
 });
 
 test("the inventory PDF contains the inventory name and the amounts with their unit", () => {

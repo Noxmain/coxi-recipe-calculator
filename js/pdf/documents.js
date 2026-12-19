@@ -1,7 +1,7 @@
 // @ts-check
 // Document definitions for pdfmake. These are pure functions: they return
 // plain objects and never call pdfMake. The caller creates the file with
-// pdfMake.createPdf(definition).download(fileName).
+// downloadPdf(definition, fileName) from js/ui/dom.js.
 import {
   NO_PACKAGE_SIZE_TEXT,
   formatAmount,
@@ -18,7 +18,7 @@ import { compareText, requireIngredient } from "../core/utils.js";
 /** @typedef {import("../core/types.js").ShoppingGroup} ShoppingGroup */
 /** @typedef {import("../core/types.js").ShoppingItem} ShoppingItem */
 /** @typedef {import("../core/planner.js").PlanEntry} PlanEntry */
-/** @typedef {import("../core/recipes.js").TypeAmount} TypeAmount */
+/** @typedef {import("../core/recipes.js").IngredientUsage} IngredientUsage */
 
 /**
  * @typedef {Object} InventoryPdfItem
@@ -47,9 +47,9 @@ const LABEL_SEPARATOR = "      ";
 /** Line height of the ingredient names on a label, as a factor of the font size. */
 const LABEL_LINE_HEIGHT = 1.8;
 
-const TYPE_ORDER = /** @type {const} */ (["main", "spread", "other"]);
-const TYPE_TITLES = { main: "Mains", spread: "Spreads", other: "Others" };
 const TYPE_LABELS = { main: "Main dish", spread: "Spread", other: "Other" };
+/** Short type names, used before the recipe name in the sorting list. */
+const TYPE_SHORT_LABELS = { main: "Main", spread: "Spread", other: "Other" };
 const MUTED = "#6b5d4d";
 const ALERT = "#cf3f26";
 
@@ -134,23 +134,62 @@ function recipeContent({ recipe, portions, date }, ingredientsById) {
 }
 
 /**
- * Ingredients per recipe type with the summed amounts, so it is visible how
- * much of each ingredient goes into which type.
- * @param {Record<Recipe["type"], TypeAmount[]>} amountsByType
+ * Sorting list: one row per ingredient in alphabetical order, with its total amount. Below
+ * the name and the total, in small grey type, one line per planned meal that uses the
+ * ingredient: the type, the recipe name and the amount of that meal. The lines of the meals
+ * stay inside the row of their ingredient, so the lines between the rows only separate ingredients.
+ * @param {IngredientUsage[]} usages From sumAmountsByIngredient().
  * @returns {Record<string, any>}
  */
-export function buildSortingPdf(amountsByType) {
-  /** @type {any[]} */
-  const content = [{ text: "Ingredient sorting list", style: "title" }];
-  for (const type of TYPE_ORDER) {
-    content.push({ text: TYPE_TITLES[type], style: "heading" });
-    content.push(
-      amountTable(
-        amountsByType[type].map((item) => ({ name: item.name, amount: item.amount, unit: item.unit })),
-      ),
-    );
+export function buildSortingPdf(usages) {
+  /** @type {any[][]} */
+  const rows = [
+    [
+      { text: "Ingredient", style: "tableHeader" },
+      { text: "Amount", style: "tableHeader", alignment: "right" },
+    ],
+  ];
+  for (const usage of usages) {
+    rows.push([
+      {
+        stack: [
+          usage.name,
+          ...usage.uses.map((use) => ({
+            text: `${TYPE_SHORT_LABELS[use.type]}: ${use.recipeName}`,
+            fontSize: 8,
+            color: MUTED,
+          })),
+        ],
+      },
+      {
+        stack: [
+          { text: `${formatAmount(usage.total)} ${usage.unit}`, alignment: "right" },
+          ...usage.uses.map((use) => ({
+            text: `${formatAmount(use.amount)} ${usage.unit}`,
+            fontSize: 8,
+            color: MUTED,
+            alignment: "right",
+          })),
+        ],
+      },
+    ]);
   }
-  return createDocument(content, "Ingredient sorting list");
+
+  return createDocument(
+    [
+      { text: "Ingredient sorting list", style: "title" },
+      {
+        table: {
+          headerRows: 1,
+          widths: ["*", "auto"],
+          body: rows,
+          dontBreakRows: true,
+        },
+        layout: "lightHorizontalLines",
+      },
+    ],
+    "Ingredient sorting list",
+  );
 }
 
 /**
@@ -247,7 +286,7 @@ export function buildInventoryPdf(name, sections) {
 }
 
 /**
- * Two-column table with name and amount, used by the sorting list and the inventory.
+ * Two-column table with name and amount, used by the inventory.
  * @param {InventoryPdfItem[]} items
  * @returns {any}
  */

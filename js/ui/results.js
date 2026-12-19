@@ -10,7 +10,7 @@ import { createIcon } from "./icon.js";
 /**
  * @typedef {Object} ResultsView
  * @property {PriceSummary} summary
- * @property {{ recipes: () => void, sorting: () => void, labels: () => void, shopping: () => void }} downloads
+ * @property {{ recipes: () => void, shopping: () => void, sorting: () => void, labels: () => void }} downloads
  */
 
 /**
@@ -26,15 +26,18 @@ export function renderResults(container, view) {
   );
 }
 
-/** @param {ResultsView["downloads"]} downloads */
+/**
+ * The download buttons in the order the maintainer uses them.
+ * @param {ResultsView["downloads"]} downloads
+ */
 function renderDownloads(downloads) {
   return el(
     "div",
     "downloads",
     downloadButton("Recipes PDF", downloads.recipes),
-    downloadButton("Sorting list PDF", downloads.sorting),
-    downloadButton("Labels PDF", downloads.labels),
     downloadButton("Shopping list PDF", downloads.shopping),
+    downloadButton("Ingredient sorting list PDF", downloads.sorting),
+    downloadButton("Labels PDF", downloads.labels),
   );
 }
 

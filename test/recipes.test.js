@@ -5,7 +5,7 @@ import {
   changePortionWeight,
   getServings,
   groupIngredientNamesByType,
-  sumAmountsByType,
+  sumAmountsByIngredient,
 } from "../js/core/recipes.js";
 import { indexById } from "../js/core/utils.js";
 
@@ -108,22 +108,56 @@ test("ingredient names are grouped by recipe type and sorted", () => {
   });
 });
 
-test("amounts are summed per recipe type and sorted by name", () => {
-  const sums = sumAmountsByType(
+test("the sorting list has every ingredient alphabetically, with its planned meals main first", () => {
+  const usages = sumAmountsByIngredient(
     [
-      { recipe: soup, portions: 4 },
       { recipe: pancakes, portions: 4 },
       { recipe: soup, portions: 8 },
+      { recipe: soup, portions: 4 },
     ],
     ingredientsById,
   );
-  assert.deepEqual(sums.main, [
-    { name: "Onion", unit: "piece", amount: 3 },
-    { name: "Potatoes", unit: "g", amount: 1800 },
+
+  assert.deepEqual(usages.map((usage) => usage.name), ["Onion", "Potatoes", "Wheat flour"]);
+
+  assert.equal(usages[0].total, 7);
+  assert.equal(usages[0].unit, "piece");
+  assert.deepEqual(usages[0].uses, [
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 2 },
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 1 },
+    { recipeId: "pancakes", recipeName: "Pancakes", type: "other", amount: 4 },
   ]);
-  assert.deepEqual(sums.spread, []);
-  assert.deepEqual(sums.other, [
-    { name: "Onion", unit: "piece", amount: 4 },
-    { name: "Wheat flour", unit: "g", amount: 240 },
+
+  assert.equal(usages[1].total, 1800);
+  assert.deepEqual(usages[1].uses, [
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 1200 },
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 600 },
   ]);
+
+  assert.equal(usages[2].total, 240);
+  assert.deepEqual(usages[2].uses, [
+    { recipeId: "pancakes", recipeName: "Pancakes", type: "other", amount: 240 },
+  ]);
+});
+
+test("a recipe planned twice appears twice, once per planned meal, and the meals are not added up", () => {
+  const usages = sumAmountsByIngredient(
+    [
+      { recipe: soup, portions: 4 },
+      { recipe: soup, portions: 2 },
+    ],
+    ingredientsById,
+  );
+  assert.equal(usages.length, 2);
+
+  const potatoes = usages.find((usage) => usage.name === "Potatoes");
+  assert.equal(potatoes?.total, 900);
+  assert.deepEqual(potatoes?.uses, [
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 600 },
+    { recipeId: "soup", recipeName: "Soup", type: "main", amount: 300 },
+  ]);
+
+  const onion = usages.find((usage) => usage.name === "Onion");
+  assert.equal(onion?.total, 1.5);
+  assert.equal(onion?.uses.length, 2);
 });
