@@ -1,41 +1,42 @@
 {
   "schemaVersion": 1,
   "id": "tabbouleh-salad",
-  "name": "Tabbouleh salad",
+  "name": "Tabbouleh Salad",
   "type": "spread",
-  "servings": 4,
+  "servings": 24,
+  "portionWeight": 340,
   "ingredients": [
     {
       "ingredientId": "bulgur",
-      "amount": 100
-    },
-    {
-      "ingredientId": "parsley-fresh",
-      "amount": 50
-    },
-    {
-      "ingredientId": "mint-fresh",
-      "amount": 30
-    },
-    {
-      "ingredientId": "onion",
-      "amount": 50
-    },
-    {
-      "ingredientId": "cucumber",
-      "amount": 150
+      "amount": 1
     },
     {
       "ingredientId": "tomatoes",
-      "amount": 200
+      "amount": 2000
+    },
+    {
+      "ingredientId": "cucumber",
+      "amount": 1500
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 500
+    },
+    {
+      "ingredientId": "parsley-fresh",
+      "amount": 500
+    },
+    {
+      "ingredientId": "mint-fresh",
+      "amount": 300
     },
     {
       "ingredientId": "olive-oil",
-      "amount": 50
+      "amount": 500
     },
     {
       "ingredientId": "lemon-juice",
-      "amount": 50
+      "amount": 40
     },
     {
       "ingredientId": "salt",

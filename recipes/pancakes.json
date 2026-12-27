@@ -4,6 +4,7 @@
   "name": "Pancakes",
   "type": "other",
   "servings": 32,
+  "portionWeight": 150,
   "ingredients": [
     {
       "ingredientId": "wheat-flour",

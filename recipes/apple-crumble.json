@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
   "id": "apple-crumble",
-  "name": "Apple crumble",
+  "name": "Apple Crumble",
   "type": "other",
-  "servings": 320,
+  "servings": 32,
   "portionWeight": 150,
   "ingredients": [
     {
       "ingredientId": "apples",
-      "amount": 25
+      "amount": 2.5
     },
     {
       "ingredientId": "wheat-flour",
-      "amount": 15
+      "amount": 1.5
     },
     {
       "ingredientId": "margarine",
-      "amount": 10
+      "amount": 1
     },
     {
       "ingredientId": "sugar",
-      "amount": 7.5
+      "amount": 0.75
     },
     {
       "ingredientId": "vanilla-sugar",
-      "amount": 400
+      "amount": 40
     },
     {
       "ingredientId": "cinnamon-powder",
-      "amount": 50
+      "amount": 5
     }
   ],
   "steps": "1. Mix everything (except for the apples) until a you receive a crubly texture\n2. Cut the apples and put them in a baking pan, then cover them with the Streusel\n3. Back for 40 minutes on 180 °C"

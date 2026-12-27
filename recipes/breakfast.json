@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "breakfast",
+  "name": "Mixed Breakfast",
+  "type": "other",
+  "servings": 4,
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "amount": 16
+    },
+    {
+      "ingredientId": "jam-mixed",
+      "amount": 80
+    },
+    {
+      "ingredientId": "vegan-yoghurt-mixed",
+      "amount": 0.5
+    },
+    {
+      "ingredientId": "oats-coarse",
+      "amount": 0.12
+    },
+    {
+      "ingredientId": "oats-fine",
+      "amount": 0.08
+    },
+    {
+      "ingredientId": "oat-milk",
+      "amount": 0.3
+    },
+    {
+      "ingredientId": "soy-milk",
+      "amount": 0.2
+    },
+    {
+      "ingredientId": "nougat-bits",
+      "amount": 0.1
+    },
+    {
+      "ingredientId": "fruit-juice",
+      "amount": 0.5
+    },
+    {
+      "ingredientId": "tea-mixed",
+      "amount": 4
+    },
+    {
+      "ingredientId": "coffee",
+      "amount": 0.06
+    },
+    {
+      "ingredientId": "flavoured-vegan-milk",
+      "amount": 0.2
+    },
+    {
+      "ingredientId": "apples",
+      "amount": 0.4
+    },
+    {
+      "ingredientId": "bananas",
+      "amount": 0.3
+    },
+    {
+      "ingredientId": "pears",
+      "amount": 0.3
+    },
+    {
+      "ingredientId": "carrots",
+      "amount": 100
+    },
+    {
+      "ingredientId": "cucumber",
+      "amount": 50
+    },
+    {
+      "ingredientId": "tomatoes",
+      "amount": 50
+    },
+    {
+      "ingredientId": "lettuce",
+      "amount": 50
+    },
+    {
+      "ingredientId": "mayonnaise",
+      "amount": 20
+    },
+    {
+      "ingredientId": "ketchup",
+      "amount": 20
+    },
+    {
+      "ingredientId": "mustard",
+      "amount": 20
+    },
+    {
+      "ingredientId": "worcester-sauce",
+      "amount": 10
+    },
+    {
+      "ingredientId": "hot-sauce",
+      "amount": 10
+    }
+  ],
+  "steps": "For breakfast and snacking between meals"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-onion-spread",
+  "name": "Apple-Onion Spread",
+  "type": "spread",
+  "servings": 12,
+  "portionWeight": 60,
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "amount": 0.14
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 400
+    },
+    {
+      "ingredientId": "margarine",
+      "amount": 0.165
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 32
+    }
+  ],
+  "steps": "1. Cut onions into slices and apples into small bits\n2. Put that on the Bräter and add water\n3. Cook until the onions are caramelized\n4. Season to taste with salt, pepper, and chili"
+}

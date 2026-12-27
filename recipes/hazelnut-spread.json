@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "hazelnut-spread",
+  "name": "Hazelnut Spread",
+  "type": "spread",
+  "servings": 12,
+  "portionWeight": 60,
+  "ingredients": [
+    {
+      "ingredientId": "hazelnuts-ground",
+      "amount": 210
+    },
+    {
+      "ingredientId": "cocoa-baking",
+      "amount": 130
+    },
+    {
+      "ingredientId": "margarine",
+      "amount": 0.1
+    },
+    {
+      "ingredientId": "vegan-heavy-cream",
+      "amount": 175
+    },
+    {
+      "ingredientId": "brown-sugar",
+      "amount": 84
+    },
+    {
+      "ingredientId": "vanilla-sugar",
+      "amount": 14
+    }
+  ],
+  "steps": "1. Roast hazelnuts carefully\n2. Mix heavy cream and brown sugar in a pot\n3. Add cocoa to the hazelnuts\n4. Mix and blend everything"
+}

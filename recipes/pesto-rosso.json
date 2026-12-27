@@ -1,35 +1,43 @@
 {
   "schemaVersion": 1,
   "id": "pesto-rosso",
-  "name": "Pesto rosso",
+  "name": "Pesto Rosso",
   "type": "spread",
-  "servings": 1,
-  "portionWeight": 400,
+  "servings": 12,
+  "portionWeight": 60,
   "ingredients": [
     {
-      "ingredientId": "basil-fresh",
-      "amount": 10
-    },
-    {
-      "ingredientId": "garlic",
-      "amount": 0.3
-    },
-    {
-      "ingredientId": "dried-tomato-oil-byproduct",
-      "amount": 45
-    },
-    {
-      "ingredientId": "dried-tomatos-in-oil",
-      "amount": 100
+      "ingredientId": "walnuts-crushed",
+      "amount": 0.216
     },
     {
       "ingredientId": "tomato-paste",
-      "amount": 120
+      "amount": 216
     },
     {
-      "ingredientId": "walnuts-crushed",
-      "amount": 0.1
+      "ingredientId": "dried-tomatos-in-oil",
+      "amount": 180
+    },
+    {
+      "ingredientId": "dried-tomato-oil-byproduct",
+      "amount": 80
+    },
+    {
+      "ingredientId": "garlic",
+      "amount": 0.072
+    },
+    {
+      "ingredientId": "basil-fresh",
+      "amount": 14.4
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 7.2
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 7.2
     }
   ],
-  "steps": "Todo\n\nOregano and basil are already in the dried tomato oil.\nAdd salt and pepper as spices."
+  "steps": "1. Mix everything, should have a smooth consistency\n2. Add spices to taste: salt, pepper, oregano\n\nTips:\n- Oregano and basil are already in the dried tomato oil"
 }

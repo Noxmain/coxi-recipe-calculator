@@ -3,33 +3,37 @@
   "id": "baba-ganoush",
   "name": "Baba Ganoush",
   "type": "spread",
-  "servings": 1,
-  "portionWeight": 75,
+  "servings": 12,
+  "portionWeight": 60,
   "ingredients": [
     {
       "ingredientId": "aubergine",
-      "amount": 75
-    },
-    {
-      "ingredientId": "olive-oil",
-      "amount": 2
-    },
-    {
-      "ingredientId": "salt",
-      "amount": 0.6
-    },
-    {
-      "ingredientId": "tahini",
-      "amount": 5
-    },
-    {
-      "ingredientId": "lemon-juice",
-      "amount": 1
+      "amount": 900
     },
     {
       "ingredientId": "garlic",
-      "amount": 0.005
+      "amount": 0.06
+    },
+    {
+      "ingredientId": "tahini",
+      "amount": 60
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 24
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 12
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 7.2
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 7.2
     }
   ],
-  "steps": "1. Roast aubergine in the oven\n2. Separate meat and skin\n3. Mix meat with other ingredients\n\nTips:\n- You can fry the skin and eat them as a helper snack\n- Use a spoon to scoop out the meat after roasting\n- Forget the coriander"
+  "steps": "1. Roast the aubergine in the oven\n2. Separate meat and skin\n3. Mix and blend meat with other ingredients\n4. Add spices to taste: salt, pepper, cumin\n\nTips:\n- You can fry the skin and eat them as a helper snack\n- Use a spoon to scoop out the meat after roasting\n- Forget the koriandar :P"
 }

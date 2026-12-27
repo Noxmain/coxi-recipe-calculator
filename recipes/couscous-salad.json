@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "couscous-salad",
+  "name": "Couscous Salad",
+  "type": "spread",
+  "servings": 24,
+  "portionWeight": 340,
+  "ingredients": [
+    {
+      "ingredientId": "couscous",
+      "amount": 2
+    },
+    {
+      "ingredientId": "tofu",
+      "amount": 400
+    },
+    {
+      "ingredientId": "cucumber",
+      "amount": 1200
+    },
+    {
+      "ingredientId": "bell-pepper",
+      "amount": 1200
+    },
+    {
+      "ingredientId": "sweetcorn",
+      "amount": 1200
+    },
+    {
+      "ingredientId": "dried-tomatos-in-oil",
+      "amount": 200
+    },
+    {
+      "ingredientId": "tomato-paste",
+      "amount": 20
+    },
+    {
+      "ingredientId": "spring-onion",
+      "amount": 300
+    },
+    {
+      "ingredientId": "parsley-fresh",
+      "amount": 20
+    },
+    {
+      "ingredientId": "basil-fresh",
+      "amount": 20
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 100
+    },
+    {
+      "ingredientId": "balsamic-vinegar",
+      "amount": 200
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 40
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    }
+  ],
+  "steps": "1. Prepare the couscous as stated on the package\n2. Cut the vegetables and herbs into cubes\n3. Optional: fry the tofu\n4. Mix everything, season to taste"
+}

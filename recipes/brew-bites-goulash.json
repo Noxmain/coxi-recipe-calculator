@@ -4,18 +4,23 @@
   "name": "Brew Bites Goulash",
   "type": "main",
   "servings": 50,
+  "portionWeight": 300,
   "ingredients": [
+    {
+      "ingredientId": "brew-bites-chunks",
+      "amount": 5
+    },
     {
       "ingredientId": "onion",
       "amount": 3750
     },
     {
-      "ingredientId": "plant-oil",
-      "amount": 0.25
+      "ingredientId": "bell-pepper",
+      "amount": 3750
     },
     {
-      "ingredientId": "tomato-paste",
-      "amount": 1000
+      "ingredientId": "plant-oil",
+      "amount": 0.25
     },
     {
       "ingredientId": "black-pepper",
@@ -30,29 +35,25 @@
       "amount": 5
     },
     {
-      "ingredientId": "bell-pepper",
-      "amount": 3750
-    },
-    {
       "ingredientId": "salt",
       "amount": 5
-    },
-    {
-      "ingredientId": "starch",
-      "amount": 100
     },
     {
       "ingredientId": "paprika-powder-sweet",
       "amount": 5
     },
     {
-      "ingredientId": "roast-sauce",
-      "amount": 500
+      "ingredientId": "tomato-paste",
+      "amount": 1000
     },
     {
-      "ingredientId": "brew-bites-chunks",
-      "amount": 5
+      "ingredientId": "roast-sauce",
+      "amount": 6.25
+    },
+    {
+      "ingredientId": "starch",
+      "amount": 100
     }
   ],
-  "steps": "Preparation:\n1. Gently defrost the Brew Bites\n2. Peel and dice the onion\n3. Cut the bell peppers into strips\n\nCooking:\n4. Fry the onions and Brew Bites in plant oil and season\n5. Add the tomato paste\n6. Add the bell peppers, top up with roast sauce and cook until done\n7. Season to taste and thicken with starch if necessary"
+  "steps": "Preparation:\n1. Gently defrost the Brew Bites\n2. Peel and dice the onion\n3. Cut the bell peppers into strips\n\nCooking:\n4. Fry the onions and Brew Bites in plant oil and season\n5. Add the tomato paste and bell peppers\n6. Prepare the roast sauce according to the packaging instructions and add it to the goulash\n7. Let it simmer for a while, season to taste and thicken with starch if necessary\n\nTips:\n- This dish does not yet contain any carbs! Please add some carbs!\n    - Add the carbs to the potion weight. Do not adjust the number of portions.\n- This recipe assumes that 80g roast sauce powder = 1L roast sauce"
 }

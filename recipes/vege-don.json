@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "vege-don",
-  "name": "Vege don",
+  "name": "Vege Don",
   "type": "main",
   "servings": 1,
   "portionWeight": 100,
@@ -44,7 +44,7 @@
     },
     {
       "ingredientId": "rice-dry",
-      "amount": 16
+      "amount": 0.016
     },
     {
       "ingredientId": "rice-vinigar-mirin",

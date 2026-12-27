@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "vegan-mett",
+  "name": "Vegan Mett",
+  "type": "spread",
+  "servings": 12,
+  "portionWeight": 60,
+  "ingredients": [
+    {
+      "ingredientId": "rice-cakes",
+      "amount": 240
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 228
+    },
+    {
+      "ingredientId": "tomato-paste",
+      "amount": 192
+    },
+    {
+      "ingredientId": "garlic",
+      "amount": 0.072
+    },
+    {
+      "ingredientId": "mustard",
+      "amount": 38.4
+    },
+    {
+      "ingredientId": "olive-oil",
+      "amount": 19.2
+    },
+    {
+      "ingredientId": "parsley-fresh",
+      "amount": 7.2
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 7.2
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 7.2
+    }
+  ],
+  "steps": "1. Break the rice cakes\n2. Cut the onions into fine cubes\n3. Mix everything in a large bowl\n4. Maybe use a meat grinder after mixing\n5. Let the mett rest\n\nTips\n- Add water in small amount if the consistency does not feel right\n- Be careful regarding the liquid smoke\n- Maybe were gloves while mixing"
+}

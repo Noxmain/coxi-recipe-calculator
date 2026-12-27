@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
   "id": "herb-butter",
-  "name": "Herb butter",
+  "name": "Herb Butter",
   "type": "spread",
-  "servings": 1,
+  "servings": 12,
   "portionWeight": 60,
   "ingredients": [
     {
-      "ingredientId": "basil-fresh",
-      "amount": 12
+      "ingredientId": "margarine",
+      "amount": 0.648
     },
     {
       "ingredientId": "garlic",
-      "amount": 0.012
+      "amount": 0.14
     },
     {
-      "ingredientId": "margarine",
-      "amount": 0.054
-    },
-    {
-      "ingredientId": "black-pepper",
-      "amount": 5
+      "ingredientId": "basil-fresh",
+      "amount": 72
     },
     {
       "ingredientId": "parsley-fresh",
+      "amount": 72
+    },
+    {
+      "ingredientId": "chives-fresh",
+      "amount": 72
+    },
+    {
+      "ingredientId": "lemon-juice",
       "amount": 12
     },
     {
       "ingredientId": "salt",
-      "amount": 2.4
+      "amount": 7.2
     },
     {
-      "ingredientId": "lemon-juice",
-      "amount": 0.024
-    },
-    {
-      "ingredientId": "chives-fresh",
-      "amount": 12
+      "ingredientId": "black-pepper",
+      "amount": 7.2
     }
   ],
   "steps": "1. Mince and mix everything"

@@ -2,10 +2,17 @@
   "schemaVersion": 1,
   "recipes": [
     "apple-crumble",
+    "apple-onion-spread",
     "baba-ganoush",
+    "breakfast",
     "brew-bites-goulash",
+    "chocolate-spread",
+    "coconut-almond-spread",
+    "coleslaw",
+    "cookies",
+    "couscous-salad",
     "fried-potatoes",
-    "glass-noodle-salad",
+    "hazelnut-spread",
     "herb-butter",
     "hummus-green",
     "hummus-neutral",
@@ -18,6 +25,7 @@
     "tabbouleh-salad",
     "tomato-butter",
     "tzatziki",
+    "vegan-mett",
     "vege-don"
   ]
 }

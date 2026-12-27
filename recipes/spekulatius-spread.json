@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
   "id": "spekulatius-spread",
-  "name": "Spekulatius spread",
+  "name": "Spekulatius Spread",
   "type": "spread",
-  "servings": 1,
-  "portionWeight": 100,
+  "servings": 12,
+  "portionWeight": 60,
   "ingredients": [
     {
       "ingredientId": "spekulatius-biscuits",
-      "amount": 0.057
-    },
-    {
-      "ingredientId": "amaretto",
-      "amount": 5
+      "amount": 0.4
     },
     {
       "ingredientId": "margarine",
-      "amount": 0.013
-    },
-    {
-      "ingredientId": "rum",
-      "amount": 1
+      "amount": 0.1
     },
     {
       "ingredientId": "sugarcane-syrup",
-      "amount": 6
+      "amount": 44
+    },
+    {
+      "ingredientId": "amaretto",
+      "amount": 36
+    },
+    {
+      "ingredientId": "rum",
+      "amount": 70
     },
     {
       "ingredientId": "spekulatius-spice",
-      "amount": 2
+      "amount": 14
     }
   ],
   "steps": "1. Crush the spekulatius biscuits finely (use a food processor if you like)\n2. Add rum, amaretto, and water to achieve a lightly wet sand texture\n3. Let it rest for 30 minutes\n4. Mix with margarine, sugarcane syrup and spekulatius spice\n\nTips:\n- You can add more rum and / or amaretto if you like\n- Just try and see what works best"

@@ -1,50 +1,47 @@
 {
   "schemaVersion": 1,
   "id": "pasta-bolognese",
-  "name": "Pasta bolognese",
+  "name": "Pasta Bolognese",
   "type": "main",
-  "servings": 3,
+  "servings": 18,
+  "portionWeight": 500,
   "ingredients": [
     {
       "ingredientId": "pasta",
-      "amount": 0.5
+      "amount": 2.3
     },
     {
       "ingredientId": "passata",
-      "amount": 800
+      "amount": 3200
     },
     {
       "ingredientId": "onion",
-      "amount": 125
+      "amount": 500
     },
     {
       "ingredientId": "carrots",
-      "amount": 250
+      "amount": 1000
     },
     {
       "ingredientId": "minced-soy-dry",
-      "amount": 100
-    },
-    {
-      "ingredientId": "vegetable-broth-powder",
-      "amount": 20
+      "amount": 400
     },
     {
       "ingredientId": "soy-sauce",
-      "amount": 70
+      "amount": 280
     },
     {
       "ingredientId": "plant-oil",
-      "amount": 0.07
+      "amount": 0.1
     },
     {
       "ingredientId": "herbs-de-provence",
-      "amount": 5
+      "amount": 20
     },
     {
       "ingredientId": "garlic",
-      "amount": 0.24
+      "amount": 1
     }
   ],
-  "steps": "Preparation:\n1. Bring the water to the boil\n2. Let minced soy soak in vegetable broth\n3. Cut vegetables\n\nCooking:\n4. Cook pasta\n5. Fry onions, add drained minced soy, add carrots\n6. Add garlic, passata, soy sauce, and herbs"
+  "steps": "Preparation:\n1. Bring the water to the boil\n2. Cut the vegetables in cubes\n\nPasta:\n3. Cook the pasta in salted water\n\nCooking:\n4. Let minced soy soak in soy sauce, herbs, and hot water\n5. Fry the carrots and onions\n6. Add the minced soy (do not drain), garlic and passata, season to taste with salt and pepper\n7. Let it simmer for a bit"
 }

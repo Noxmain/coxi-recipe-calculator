@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "coconut-almond-spread",
+  "name": "Coconut-Almond Spread",
+  "type": "spread",
+  "servings": 12,
+  "portionWeight": 60,
+  "ingredients": [
+    {
+      "ingredientId": "coconut-shredded",
+      "amount": 130
+    },
+    {
+      "ingredientId": "almonds-shredded",
+      "amount": 130
+    },
+    {
+      "ingredientId": "coconut-milk",
+      "amount": 0.24
+    },
+    {
+      "ingredientId": "brown-sugar",
+      "amount": 200
+    },
+    {
+      "ingredientId": "vanilla-sugar",
+      "amount": 16
+    },
+    {
+      "ingredientId": "lemon-juice",
+      "amount": 36
+    },
+    {
+      "ingredientId": "amaretto",
+      "amount": 3.6
+    }
+  ],
+  "steps": "1. Mix coconut milk and sugar in a pot and caramelize slightly\n2. Add coconut and almond shreds\n3. Add lemon juice and amaretto for the right consistency\n\nTips:\n- Use a food processor in the end to make the consistency smoother"
+}

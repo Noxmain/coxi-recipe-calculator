@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "coleslaw",
+  "name": "Coleslaw",
+  "type": "spread",
+  "servings": 24,
+  "portionWeight": 340,
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "amount": 4.4
+    },
+    {
+      "ingredientId": "onion",
+      "amount": 1200
+    },
+    {
+      "ingredientId": "carrots",
+      "amount": 1500
+    },
+    {
+      "ingredientId": "pickled-cucumbers",
+      "amount": 580
+    },
+    {
+      "ingredientId": "garlic",
+      "amount": 1.8
+    },
+    {
+      "ingredientId": "plant-oil",
+      "amount": 0.5
+    },
+    {
+      "ingredientId": "pickled-cucumbers-water-byproduct",
+      "amount": 10
+    },
+    {
+      "ingredientId": "soy-sauce",
+      "amount": 5
+    },
+    {
+      "ingredientId": "salt",
+      "amount": 5
+    },
+    {
+      "ingredientId": "black-pepper",
+      "amount": 5
+    },
+    {
+      "ingredientId": "sugar",
+      "amount": 0.005
+    }
+  ],
+  "steps": "1. Cut the cabbage, onions, and carrots into thin slices\n2. Mix everything, season to taste with salt, pepper, sugar, soy sauce, and picked cucumbers water\n3. Let it rest for at least an hour\n\nTips:\n- You can use a meat grinder attachment to cut the vegetables"
+}

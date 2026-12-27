@@ -83,7 +83,8 @@
       "id": "rum-aroma",
       "name": "Rum aroma",
       "unit": "ml",
-      "category": "Baking"
+      "category": "Baking",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "starch",
@@ -126,8 +127,7 @@
       "id": "black-pepper",
       "name": "Black pepper",
       "unit": "g",
-      "category": "Spices and seasonings",
-      "whereToBuy": "Supermarket"
+      "category": "Spices and seasonings"
     },
     {
       "id": "nutmeg-powder",
@@ -162,8 +162,7 @@
       "unit": "kg",
       "category": "Tins and jars",
       "packageSize": 0.265,
-      "packagePrice": 0.6,
-      "whereToBuy": "Supermarket"
+      "packagePrice": 0.6
     },
     {
       "id": "red-lentils",
@@ -253,13 +252,15 @@
       "id": "worcester-sauce",
       "name": "Worcester sauce",
       "unit": "ml",
-      "category": "Oils and sauces"
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "sunflower-seeds",
       "name": "Sunflower seeds",
       "unit": "g",
-      "category": "Nuts and seeds"
+      "category": "Nuts and seeds",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "walnuts-crushed",
@@ -271,13 +272,15 @@
       "id": "spekulatius-biscuits",
       "name": "Spekulatius biscuits",
       "unit": "kg",
-      "category": "Sweets and snacks"
+      "category": "Sweets and snacks",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "tea-mixed",
       "name": "Tea (mixed)",
       "unit": "bags",
-      "category": "Drinks"
+      "category": "Drinks",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "jam-mixed",
@@ -290,7 +293,8 @@
       "id": "rice-cakes",
       "name": "Rice cakes",
       "unit": "g",
-      "category": "Sweets and snacks"
+      "category": "Sweets and snacks",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "aubergine",
@@ -317,7 +321,8 @@
       "id": "lemon-juice",
       "name": "Lemon juice",
       "unit": "ml",
-      "category": "Oils and sauces"
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "garlic",
@@ -350,8 +355,7 @@
       "unit": "g",
       "category": "Dry goods",
       "packageSize": 300,
-      "packagePrice": 2.8,
-      "whereToBuy": "Supermarket"
+      "packagePrice": 2.8
     },
     {
       "id": "soy-sauce",
@@ -376,7 +380,8 @@
       "id": "dried-tomatos-in-oil",
       "name": "Dried tomatoes (in oil)",
       "unit": "g",
-      "category": "Tins and jars"
+      "category": "Tins and jars",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "tomato-paste",
@@ -451,9 +456,9 @@
     {
       "id": "rice-dry",
       "name": "Rice (dry)",
-      "unit": "g",
+      "unit": "kg",
       "category": "Dry goods",
-      "packageSize": 1000,
+      "packageSize": 1,
       "packagePrice": 2.5
     },
     {
@@ -569,20 +574,20 @@
       "id": "marjoram",
       "name": "Marjoram",
       "unit": "g",
-      "category": "Spices and seasonings",
-      "whereToBuy": "Supermarket"
+      "category": "Spices and seasonings"
     },
     {
       "id": "paprika-powder-sweet",
       "name": "Paprika powder (sweet)",
       "unit": "g",
-      "category": "Spices and seasonings",
-      "whereToBuy": "Supermarket"
+      "category": "Spices and seasonings"
     },
     {
       "id": "roast-sauce",
       "name": "Roast sauce",
-      "unit": "g"
+      "unit": "L",
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "brew-bites-chunks",
@@ -597,26 +602,28 @@
       "id": "paprika-powder-spicy",
       "name": "Paprika powder (spicy)",
       "unit": "g",
-      "category": "Spices and seasonings",
-      "whereToBuy": "Supermarket"
+      "category": "Spices and seasonings"
     },
     {
       "id": "apples",
       "name": "Apples",
       "unit": "kg",
-      "category": "Fruit and vegetables"
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "wheat-flour",
       "name": "Wheat flour",
       "unit": "kg",
-      "category": "Baking"
+      "category": "Baking",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "sugar",
       "name": "Sugar",
       "unit": "kg",
-      "category": "Baking"
+      "category": "Baking",
+      "whereToBuy": "Supermarket"
     },
     {
       "id": "aqua-faba-byproduct",
@@ -687,15 +694,13 @@
       "id": "chestnut-mushrooms",
       "name": "Chestnut mushrooms",
       "unit": "g",
-      "category": "Fruit and vegetables",
-      "whereToBuy": "Supermarket"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "spinach-fresh",
       "name": "Spinach (fresh)",
       "unit": "g",
-      "category": "Fruit and vegetables",
-      "whereToBuy": "Supermarket"
+      "category": "Fruit and vegetables"
     },
     {
       "id": "sesame-oil",
@@ -706,7 +711,7 @@
     {
       "id": "bulgur",
       "name": "Bulgur",
-      "unit": "g",
+      "unit": "kg",
       "category": "Dry goods"
     },
     {
@@ -734,6 +739,150 @@
       "name": "Apple juice",
       "unit": "ml",
       "category": "Drinks",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "unit": "kg",
+      "category": "Dry goods"
+    },
+    {
+      "id": "balsamic-vinegar",
+      "name": "Balsamic vinegar",
+      "unit": "ml",
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "unit": "g",
+      "category": "Sweets and snacks",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "coconut-shredded",
+      "name": "Coconut (shredded)",
+      "unit": "g",
+      "category": "Nuts and seeds",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "almonds-shredded",
+      "name": "Almonds (shredded)",
+      "unit": "g",
+      "category": "Nuts and seeds",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "hazelnuts-ground",
+      "name": "Hazelnuts (ground)",
+      "unit": "g",
+      "category": "Nuts and seeds",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "vegan-heavy-cream",
+      "name": "Vegan heavy cream",
+      "unit": "ml",
+      "category": "Chilled goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "unit": "kg",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "oats-coarse",
+      "name": "Oats (coarse)",
+      "unit": "kg",
+      "category": "Dry goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "oats-fine",
+      "name": "Oats (fine)",
+      "unit": "kg",
+      "category": "Dry goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "vegan-yoghurt-mixed",
+      "name": "Vegan yoghurt (mixed)",
+      "unit": "kg",
+      "category": "Chilled goods",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "nougat-bits",
+      "name": "Nougat bits",
+      "unit": "kg",
+      "category": "Sweets and snacks",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "fruit-juice",
+      "name": "Fruit juice",
+      "unit": "L",
+      "category": "Drinks"
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "unit": "kg",
+      "category": "Drinks"
+    },
+    {
+      "id": "flavoured-vegan-milk",
+      "name": "Flavoured vegan milk",
+      "unit": "L",
+      "category": "Drinks",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "unit": "g",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "bread",
+      "name": "Libanese bread",
+      "unit": "piece",
+      "category": "Dry goods",
+      "whereToBuy": "Asia shop"
+    },
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "unit": "kg",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "pears",
+      "name": "Pears",
+      "unit": "kg",
+      "category": "Fruit and vegetables",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "unit": "g",
+      "category": "Oils and sauces",
+      "whereToBuy": "Supermarket"
+    },
+    {
+      "id": "hot-sauce",
+      "name": "Hot sauce",
+      "unit": "ml",
+      "category": "Oils and sauces",
       "whereToBuy": "Supermarket"
     }
   ]

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "cookies",
+  "name": "Cookies",
+  "type": "other",
+  "servings": 32,
+  "portionWeight": 150,
+  "ingredients": [
+    {
+      "ingredientId": "wheat-flour",
+      "amount": 1.65
+    },
+    {
+      "ingredientId": "margarine",
+      "amount": 0.9
+    },
+    {
+      "ingredientId": "brown-sugar",
+      "amount": 1150
+    },
+    {
+      "ingredientId": "vanilla-sugar",
+      "amount": 130
+    },
+    {
+      "ingredientId": "chocolate",
+      "amount": 960
+    }
+  ],
+  "steps": "1. Mix flour with soft margarine, sugar, and vanilla sugar\n2. Add a bit of salt and baking powder (not sure how much)\n3. Mix until you have a smooth dough\n4. Break the chocolate into pieces (not too small) and add it to the dough\n5. Place dough balls (each about 3 cm in size) on a baking tray (spacing them about 5cm apart)\n6. Bake them with 200°C about 8 minutes until they get a bit brown"
+}
